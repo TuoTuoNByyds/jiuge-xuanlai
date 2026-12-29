@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>九歌·玄籁 — 项目策划汇报 | THE COSMIC RESONANCE</title>
+<style>
+:root{
+  --abyss:#080F19; --deep:#17242D; --mist:#A7B6B4; --jade:#D9D9CF;
+  --vermilion:#A74B3B; --gold:#A38C65; --orchid:#657D70;
+  --serif:"Songti SC","STSong","SimSun","Noto Serif CJK SC",Georgia,serif;
+  --kai:"Kaiti SC","STKaiti","KaiTi",serif;
+  --sans:"PingFang SC","Microsoft YaHei UI","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  --latin:"Cormorant Garamond","Didot","Bodoni MT","Times New Roman",Georgia,serif;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#05090F;color:var(--jade);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+#starfield{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+#deck{
+  position:fixed;left:50%;top:50%;width:1600px;height:900px;margin-left:-800px;margin-top:-450px;
+  transform:scale(var(--scale,1));transform-origin:center center;
+  background:var(--abyss);overflow:hidden;z-index:1;
+  box-shadow:0 30px 120px rgba(0,0,0,.75);
+}
+.slide{
+  position:absolute;inset:0;opacity:0;visibility:hidden;transform:translateY(22px) scale(.988);
+  transition:opacity .72s var(--ease),transform .72s var(--ease),visibility .72s;
+  overflow:hidden;padding:70px 92px 86px;
+}
+.slide.active{opacity:1;visibility:visible;transform:none}
+.bg{position:absolute;inset:0;z-index:0;background-size:cover;background-position:center;opacity:.26;filter:saturate(.85)}
+.bg::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(90deg,rgba(8,15,25,.9) 0%,rgba(8,15,25,.68) 48%,rgba(8,15,25,.44) 100%),
+  linear-gradient(180deg,rgba(8,15,25,.55) 0%,rgba(8,15,25,.18) 45%,rgba(8,15,25,.82) 100%)}
+.bg.right::after{background:linear-gradient(90deg,rgba(8,15,25,.92) 0%,rgba(8,15,25,.62) 55%,rgba(8,15,25,.35) 100%),linear-gradient(180deg,rgba(8,15,25,.6),rgba(8,15,25,.85))}
+.slide>*{position:relative;z-index:2}
+.veil{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 45%,transparent 38%,rgba(4,8,14,.62) 100%)}
+.frame{position:absolute;inset:26px;border:1px solid rgba(163,140,101,.16);z-index:1;pointer-events:none}
+.frame::before,.frame::after{content:"";position:absolute;width:16px;height:16px;border-color:rgba(163,140,101,.55);border-style:solid}
+.frame::before{left:-1px;top:-1px;border-width:1px 0 0 1px}
+.frame::after{right:-1px;bottom:-1px;border-width:0 1px 1px 0}
+
+/* 页眉 / 通用标题 */
+.kicker{font-family:var(--latin);font-size:12px;letter-spacing:.34em;color:var(--gold);text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:14px}
+.kicker::before{content:"";width:26px;height:1px;background:var(--gold);opacity:.75}
+h2{font-family:var(--serif);font-size:50px;font-weight:400;letter-spacing:.16em;color:var(--jade);line-height:1.24}
+.en-title{font-family:var(--latin);font-size:15px;letter-spacing:.3em;color:rgba(167,182,180,.62);margin-top:8px;text-transform:uppercase}
+.rule{height:1px;background:linear-gradient(90deg,rgba(163,140,101,.75),rgba(163,140,101,.08));margin:22px 0 28px}
+.watermark{position:absolute;right:64px;top:48px;font-family:var(--latin);font-size:128px;line-height:1;color:rgba(217,217,207,.055);letter-spacing:.02em;z-index:1;pointer-events:none}
+.seal{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border:1px solid var(--vermilion);color:#C96A56;font-family:var(--serif);font-size:13px;line-height:1.1;letter-spacing:.06em;text-align:center;opacity:.92}
+.muted{color:rgba(167,182,180,.78)}
+.gold{color:var(--gold)}
+.vermilion{color:#C96A56}
+
+/* 封面 */
+.cover{display:flex;flex-direction:column;justify-content:center;padding-left:120px}
+.cover .bg{opacity:.72}
+.cover .bg.right::after{background:linear-gradient(90deg,rgba(8,15,25,.9) 0%,rgba(8,15,25,.74) 46%,rgba(8,15,25,.28) 100%),linear-gradient(180deg,rgba(8,15,25,.45),rgba(8,15,25,.85))}
+.cover-side{position:absolute;right:0;top:0;bottom:0;width:36%;background:url('assets/phoenix_cosmos.jpg') center/cover;opacity:.52;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 56%);mask-image:linear-gradient(90deg,transparent 0%,#000 56%);z-index:1;pointer-events:none}
+.cover h1{font-family:var(--serif);font-size:118px;font-weight:400;letter-spacing:.22em;color:#EFEDE4;line-height:1.15;margin:8px 0 12px;text-shadow:0 4px 40px rgba(0,0,0,.5)}
+.cover-en{font-family:var(--latin);font-size:22px;letter-spacing:.48em;color:rgba(217,217,207,.72);margin-bottom:34px}
+.cover-verse{font-family:var(--kai);font-size:30px;letter-spacing:.24em;color:var(--gold);margin-bottom:18px}
+.cover-desc{font-size:16px;letter-spacing:.14em;color:rgba(217,217,207,.82);margin-bottom:44px}
+.cover-meta{display:flex;gap:26px;align-items:center;font-size:12px;letter-spacing:.18em;color:rgba(167,182,180,.66)}
+.cover-start{position:absolute;right:96px;bottom:96px;font-size:12px;letter-spacing:.24em;color:rgba(217,217,207,.6);display:flex;align-items:center;gap:12px;z-index:3}
+.cover-start .arrow{width:30px;height:30px;border:1px solid rgba(163,140,101,.5);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:14px}
+
+/* 布局工具 */
+.cols{display:grid;gap:48px}
+.cols-2{grid-template-columns:1fr 1fr}
+.cols-40-60{grid-template-columns:.82fr 1.18fr}
+.cols-55-45{grid-template-columns:1.18fr .82fr}
+.panel{background:rgba(23,36,45,.42);border:1px solid rgba(163,140,101,.22);padding:24px 28px;position:relative}
+.panel::before{content:"";position:absolute;left:0;top:0;width:2px;height:26px;background:var(--gold);opacity:.7}
+.panel h3{font-family:var(--serif);font-size:21px;font-weight:400;letter-spacing:.14em;color:var(--jade);margin-bottom:14px}
+.panel p,.body-text{font-size:14px;line-height:1.95;color:rgba(217,217,207,.8);letter-spacing:.04em}
+.lead{font-family:var(--serif);font-size:17px;line-height:2;color:rgba(217,217,207,.86);letter-spacing:.06em}
+.quote{font-family:var(--kai);font-size:23px;letter-spacing:.16em;color:var(--gold);line-height:1.7}
+.tag{display:inline-block;font-size:11px;letter-spacing:.16em;padding:4px 10px;border:1px solid rgba(163,140,101,.38);color:var(--gold);margin-right:8px}
+.subhead{font-size:15px;font-family:var(--serif);letter-spacing:.16em;color:var(--jade);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.subhead::before{content:"";width:5px;height:5px;background:var(--vermilion);transform:rotate(45deg)}
+
+/* 表格化简行 */
+.row{display:flex;align-items:flex-start;gap:18px;padding:13px 0;border-bottom:1px solid rgba(163,140,101,.14)}
+.row:last-child{border-bottom:none}
+.row .num{font-family:var(--latin);font-size:18px;color:var(--gold);min-width:38px;letter-spacing:.06em}
+.row .rt{font-family:var(--serif);font-size:16px;letter-spacing:.1em;color:var(--jade);min-width:180px}
+.row .rd{font-size:13px;line-height:1.75;color:rgba(217,217,207,.72);flex:1}
+
+/* 十一篇卡片 */
+.chapter-grid{display:grid;gap:18px}
+.grid-5{grid-template-columns:repeat(5,1fr)}
+.grid-4{grid-template-columns:repeat(4,1fr)}
+.ch-card{background:rgba(14,24,33,.66);border:1px solid rgba(163,140,101,.2);overflow:hidden;display:flex;flex-direction:column}
+.ch-img{height:146px;background-size:cover;background-position:center;position:relative;filter:saturate(.82)}
+.ch-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,15,25,.05) 30%,rgba(8,15,25,.92) 100%)}
+.ch-no{position:absolute;left:12px;bottom:8px;font-family:var(--latin);font-size:22px;color:var(--gold);z-index:2;letter-spacing:.06em}
+.ch-body{padding:14px 16px 18px;flex:1;display:flex;flex-direction:column}
+.ch-body h3{font-family:var(--serif);font-size:20px;font-weight:400;letter-spacing:.12em;color:var(--jade)}
+.ch-sub{font-size:11px;letter-spacing:.2em;color:var(--gold);margin:4px 0 12px}
+.ch-verse{font-family:var(--serif);font-size:13px;line-height:1.7;color:rgba(217,217,207,.88);padding:9px 0;border-top:1px solid rgba(163,140,101,.16);border-bottom:1px solid rgba(163,140,101,.16);margin-bottom:10px}
+.ch-desc{font-size:12px;line-height:1.7;color:rgba(167,182,180,.78)}
+
+/* 色卡 */
+.swatches{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-bottom:24px}
+.sw{height:96px;position:relative;border:1px solid rgba(217,217,207,.14)}
+.sw span{position:absolute;left:0;right:0;bottom:0;padding:8px 8px 6px;background:linear-gradient(180deg,transparent,rgba(4,8,14,.82));font-size:10px;color:var(--jade);letter-spacing:.04em;line-height:1.5}
+.sw b{display:block;font-family:var(--latin);font-size:11px;color:var(--gold);font-weight:400}
+.sw.light span{color:#16202A}
+.sw.light b{color:#4B3C28}
+.sigils{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.sigil{border:1px solid rgba(163,140,101,.18);padding:12px 8px;text-align:center;background:rgba(14,24,33,.5)}
+.sigil svg{width:34px;height:34px;fill:none;stroke:var(--gold);stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round;display:block;margin:0 auto 7px}
+.sigil em{display:block;font-style:normal;font-size:10px;letter-spacing:.1em;color:rgba(217,217,207,.76)}
+.sigil i{display:block;font-style:normal;font-size:9px;color:rgba(167,182,180,.52);margin-top:3px}
+
+/* 交互四语言 */
+.lang-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:26px}
+.lang{background:rgba(14,24,33,.64);border:1px solid rgba(163,140,101,.22);padding:26px 22px;min-height:240px}
+.lang .ln{font-family:var(--latin);font-size:28px;color:var(--gold);opacity:.7}
+.lang h3{font-family:var(--serif);font-size:22px;font-weight:400;letter-spacing:.1em;margin:10px 0 8px}
+.lang .meta{font-size:11px;letter-spacing:.14em;color:var(--vermilion);margin-bottom:14px}
+.lang p{font-size:13px;line-height:1.85;color:rgba(217,217,207,.76)}
+
+/* 流程 */
+.flow{display:flex;flex-direction:column;gap:8px}
+.flow-item{display:flex;align-items:center;gap:14px;padding:10px 14px;border:1px solid rgba(163,140,101,.18);background:rgba(14,24,33,.55)}
+.flow-item .fn{font-family:var(--latin);font-size:17px;color:var(--gold);min-width:26px}
+.flow-item .ft{font-family:var(--serif);font-size:15px;letter-spacing:.1em;min-width:150px;color:var(--jade)}
+.flow-item .fd{font-size:12px;color:rgba(167,182,180,.72);line-height:1.5;flex:1}
+.stage-row{display:grid;grid-template-columns:repeat(8,1fr);gap:8px}
+.stage{border-top:1px solid rgba(163,140,101,.45);padding:12px 6px 0;background:linear-gradient(180deg,rgba(163,140,101,.08),transparent)}
+.stage b{display:block;font-family:var(--latin);font-size:14px;color:var(--gold);font-weight:400;margin-bottom:6px}
+.stage strong{display:block;font-family:var(--serif);font-size:13px;font-weight:400;letter-spacing:.06em;color:var(--jade);margin-bottom:4px}
+.stage em{display:block;font-style:normal;font-size:10px;color:rgba(167,182,180,.6)}
+.dim-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.dim{border:1px solid rgba(163,140,101,.18);padding:12px 10px;background:rgba(14,24,33,.5)}
+.dim b{display:block;font-family:var(--serif);font-size:14px;font-weight:400;letter-spacing:.1em;color:var(--jade);margin-bottom:6px}
+.dim span{font-size:11px;line-height:1.6;color:rgba(167,182,180,.7)}
+
+/* 结束页 */
+.ending{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.ending .bg{opacity:.62}
+.ending-quote{font-family:var(--kai);font-size:34px;letter-spacing:.2em;color:var(--gold);line-height:1.9;margin:22px 0 18px}
+.ending-en{font-family:var(--latin);font-size:16px;letter-spacing:.44em;color:rgba(217,217,207,.6);margin-bottom:40px}
+.ending-link{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(163,140,101,.48);padding:12px 28px;font-size:13px;letter-spacing:.2em;color:var(--jade);text-decoration:none;transition:background .3s,border-color .3s}
+.ending-link:hover{background:rgba(163,140,101,.16);border-color:var(--gold)}
+
+/* HUD 控件 */
+#progress{position:fixed;left:0;top:0;height:2px;background:linear-gradient(90deg,var(--gold),#D9D9CF);width:0;z-index:30;transition:width .5s var(--ease)}
+#hud{position:absolute;left:92px;right:92px;bottom:28px;z-index:20;display:flex;align-items:center;justify-content:space-between;
+  border-top:1px solid rgba(163,140,101,.2);padding-top:14px;font-size:11px;letter-spacing:.2em;color:rgba(167,182,180,.58)}
+.hud-brand{font-family:var(--latin);letter-spacing:.28em}
+.hud-center{display:flex;align-items:center;gap:12px}
+.hud-bar{width:150px;height:1px;background:rgba(163,140,101,.22);position:relative}
+.hud-bar i{position:absolute;left:0;top:0;height:1px;background:var(--gold);width:6.67%;transition:width .5s var(--ease)}
+.hud-tools{display:flex;align-items:center;gap:8px}
+.hud-tools button{font:inherit;letter-spacing:.16em;color:rgba(217,217,207,.72);border:1px solid rgba(163,140,101,.28);
+  background:rgba(14,24,33,.55);padding:6px 12px;cursor:pointer;transition:all .25s}
+.hud-tools button:hover{color:var(--jade);border-color:var(--gold);background:rgba(163,140,101,.14)}
+
+/* 目录 */
+#overview{position:absolute;inset:0;z-index:40;background:rgba(5,9,15,.96);padding:64px 92px;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+#overview.open{opacity:1;visibility:visible}
+#overview h3{font-family:var(--serif);font-size:32px;font-weight:400;letter-spacing:.2em;margin-bottom:8px}
+#overview .ov-en{font-family:var(--latin);font-size:12px;letter-spacing:.32em;color:var(--gold);margin-bottom:28px}
+.ov-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.ov-card{border:1px solid rgba(163,140,101,.2);background:rgba(23,36,45,.36);padding:16px 18px;cursor:pointer;text-align:left;transition:all .25s;min-height:96px}
+.ov-card:hover{border-color:var(--gold);background:rgba(163,140,101,.13);transform:translateY(-2px)}
+.ov-card.current{border-color:var(--vermilion)}
+.ov-card b{display:block;font-family:var(--latin);font-size:16px;color:var(--gold);font-weight:400;margin-bottom:6px}
+.ov-card span{display:block;font-family:var(--serif);font-size:15px;letter-spacing:.1em;color:var(--jade)}
+.ov-card em{display:block;font-style:normal;font-size:10px;letter-spacing:.14em;color:rgba(167,182,180,.5);margin-top:6px}
+.ov-close{position:absolute;right:92px;top:62px;border:1px solid rgba(163,140,101,.38);background:none;color:var(--jade);padding:8px 18px;font:inherit;font-size:12px;letter-spacing:.2em;cursor:pointer}
+.ov-close:hover{border-color:var(--gold)}
+@media (prefers-reduced-motion: reduce){
+  .slide,#progress,.hud-bar i,#overview,.ov-card{transition:none !important}
+}
+</style>
+</head>
+<body>
+<canvas id="starfield"></canvas>
+<div id="progress"></div>
+<div id="deck">
+
+  <!-- 01 封面 -->
+  <section class="slide active cover" data-title="封面" data-en="COVER">
+    <div class="bg" style="background-image:url('assets/void_nebula.jpg')"></div>
+    <div class="cover-side"></div><div class="veil"></div><div class="frame"></div>
+    <div class="kicker">COURSE PROJECT · DIGITAL CULTURAL REGENERATION</div>
+    <div style="display:flex;align-items:center;gap:28px">
+      <h1>九歌·玄籁</h1>
+      <div class="seal">玄<br>籁</div>
+    </div>
+    <div class="cover-en">THE COSMIC RESONANCE</div>
+    <div class="cover-verse">天地未言，万物先鸣。</div>
+    <div class="cover-desc">楚文化数字再生与沉浸式交互叙事网页 · 项目策划汇报</div>
+    <div class="cover-meta"><span>策划版本 V1.0</span><span>2026 年 12 月</span><span>《楚辞·九歌》十一篇</span><span>湖北及长江中游文化遗产</span></div>
+    <div class="cover-start">按 <span class="arrow">→</span> 或滚动开启汇报</div>
+  </section>
+
+  <!-- 02 项目概览 -->
+  <section class="slide" data-title="项目概览与课程对应" data-en="PROJECT BRIEF">
+    <div class="bg" style="background-image:url('assets/taiyi_radiance.jpg');opacity:.16"></div>
+    <div class="veil"></div><div class="frame"></div>
+    <div class="watermark">01</div>
+    <div class="kicker">01 / PROJECT BRIEF</div>
+    <h2>项目概览与课程目标对应</h2>
+    <div class="en-title">Scroll Narrative · Digital Archive · Interactive Image</div>
+    <div class="rule"></div>
+    <div class="cols cols-40-60">
+      <div>
+        <div class="panel" style="margin-bottom:20px">
+          <h3>项目摘要</h3>
+          <p>以《楚辞·九歌》十一篇为核心文学文本，以湖北楚文化及长江中游文化遗产为研究基础，构建沉浸式滚动叙事网页。不以神灵立绘或器物陈列作为主视觉，而将神性转译为云气、日月、江河、山林、生命轨迹与声音场域。</p>
+        </div>
+        <div class="panel" style="border-color:rgba(167,75,59,.4)">
+          <h3>项目核心表达</h3>
+          <div class="quote">以气息为引，<br>以时序为线，<br>以天地万物为境。</div>
+          <p style="margin-top:12px">滚动推动仪式时间，鼠标或触摸扰动场域，点击开启文化信息，声音形成空间共鸣。</p>
+        </div>
+      </div>
+      <div>
+        <div class="subhead">课程两项核心任务 → 项目对应方案</div>
+        <div class="row"><div class="num">A</div><div class="rt">长江文化景观遗产数字应用平台</div><div class="rd">「遗响」档案模块：楚地遗址、馆藏文物、古籍文本、纹样数字转译与文学地理；可浏览地图、档案条目与来源信息</div></div>
+        <div class="row"><div class="num">B</div><div class="rt">数字叙事与交互影像全流程创作</div><div class="rd">以十一篇《九歌》为连续叙事，完成分镜、视觉、动效、声音与网页交互：叙事脚本、动态场景、可操作网页与录屏</div></div>
+        <div class="subhead" style="margin-top:26px">项目交付结构</div>
+        <div class="row"><div class="num">01</div><div class="rt">沉浸式主叙事网页</div><div class="rd">序幕、十一篇《九歌》、场域交互、归寂尾声</div></div>
+        <div class="row"><div class="num">02</div><div class="rt">文化数字档案「遗响」</div><div class="rd">楚境地图、器物档案、古籍文本、纹样转译、文学地理</div></div>
+        <div class="row"><div class="num">03</div><div class="rt">视觉与交互资产</div><div class="rd">主视觉、十一枚场域印记、动态系统、声音系统</div></div>
+        <div class="row"><div class="num">04</div><div class="rt">展示与传播材料</div><div class="rd">项目介绍页、演示录屏、三张竞赛型展板、答辩材料</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 文化研究基础 -->
+  <section class="slide" data-title="文化研究与创作边界" data-en="CULTURAL RESEARCH">
+    <div class="bg right" style="background-image:url('assets/motif_dragon.jpg');opacity:.14"></div>
+    <div class="veil"></div><div class="frame"></div>
+    <div class="watermark">02</div>
+    <div class="kicker">02 / CULTURAL RESEARCH</div>
+    <h2>文化研究基础与创作边界</h2>
+    <div class="en-title">Textual Foundation · Philosophical Inspiration · Regional Heritage</div>
+    <div class="rule"></div>
+    <div class="cols" style="grid-template-columns:repeat(3,1fr);gap:20px">
+      <div class="panel">
+        <h3>《九歌》文本基础</h3>
+        <p>通行文本十一篇，严格保留原始篇序：<br><span class="gold" style="font-family:var(--serif);font-size:14px;line-height:2">东皇太一 · 云中君 · 大司命 · 少司命 · 东君 · 湘君 · 湘夫人 · 河伯 · 山鬼 · 国殇 · 礼魂</span></p>
+        <p style="margin-top:12px">王逸《楚辞章句》记述楚地「信鬼而好祠」，并提及歌、乐、鼓、舞，为祭祀文化视角提供传统文献依据。湘君与湘夫人可作连续双水域，但须保留独立篇章与原文入口。</p>
+      </div>
+      <div class="panel">
+        <h3>「三籁」哲学灵感</h3>
+        <p>《庄子·齐物论》以人籁、地籁、天籁讨论声音与自然：「夫吹万不同，而使其自己也，咸其自取，怒者其谁邪？」</p>
+        <p style="margin-top:12px"><span class="gold">人籁</span>对应歌、乐与鼓；<span class="gold">地籁</span>对应风、水、山林与万窍之声；<span class="gold">天籁</span>启发万物自然发生的状态。</p>
+        <p style="margin-top:12px">明确边界：庄子与《九歌》非同一文本系统，仅作为当代设计阐释资源，不视作《九歌》的历史注释。</p>
+      </div>
+      <div class="panel">
+        <h3>湖北楚文化资源</h3>
+        <p>湖北省博物馆「楚国八百年」以九连墩、望山、包山、纪南城等考古成果为基础，展出漆器、青铜器、玉器、竹简、帛画与乐器，并结合模型、影片与电子地图展示。</p>
+        <p style="margin-top:12px">纪南城为楚国繁盛期都城遗址，宫城区布局、城垣年代与建筑遗迹仍在持续研究；遗址档案须注明资料来源与研究时间，不把未定结论写成定论。</p>
+      </div>
+    </div>
+    <div class="panel" style="margin-top:22px;border-color:rgba(167,75,59,.55);background:rgba(60,24,20,.28)">
+      <div style="display:flex;align-items:center;gap:16px">
+        <div class="seal">界</div>
+        <div><div class="subhead" style="margin-bottom:6px">学术表述边界</div>
+        <p style="font-size:14px">「迎神—诸神显现—送神」是本项目基于传统祭祀阐释建立的<span class="vermilion">当代叙事框架</span>，属于设计组织方式，不等同于对战国楚地某一场真实祭仪的完整复原；作品亦不将艺术转译宣称为考古结论。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 资料分层 -->
+  <section class="slide" data-title="资料分层与遗产资源" data-en="EVIDENCE LAYERS">
+    <div class="bg" style="background-image:url('assets/motif_water.jpg');opacity:.12"></div>
+    <div class="veil"></div><div class="frame"></div>
+    <div class="watermark">03</div>
+    <div class="kicker">03 / EVIDENCE &amp; RESOURCES</div>
+    <h2>四层资料体系：真实与想象的分界</h2>
+    <div class="en-title">From Verifiable Heritage to Contemporary Artistic Translation</div>
+    <div class="rule"></div>
+    <div class="cols" style="grid-template-columns:repeat(4,1fr);gap:16px">
+      <div class="panel"><span class="tag">LAYER 01</span><h3 style="margin-top:10px">文献层</h3><p><b class="gold">收录：</b>《九歌》原文、王逸章句、相关古籍</p><p style="margin-top:8px"><b class="gold">呈现：</b>原文页、注释、章节索引</p><p style="margin-top:8px"><b class="gold">原则：</b>注明底本、篇名、版本与引用范围</p></div>
+      <div class="panel"><span class="tag">LAYER 02</span><h3 style="margin-top:10px">考古遗产层</h3><p><b class="gold">收录：</b>纪南城等楚文化遗址、博物馆藏品</p><p style="margin-top:8px"><b class="gold">呈现：</b>遗产地图、文物档案</p><p style="margin-top:8px"><b class="gold">原则：</b>只标注有可靠来源的真实地点与器物</p></div>
+      <div class="panel"><span class="tag">LAYER 03</span><h3 style="margin-top:10px">文学地理层</h3><p><b class="gold">收录：</b>湘水、沅水、洞庭、昆仑等诗歌空间</p><p style="margin-top:8px"><b class="gold">呈现：</b>文学意象地图、诗句关联</p><p style="margin-top:8px"><b class="gold">原则：</b>不把文学意象等同于考古确认地点</p></div>
+      <div class="panel"><span class="tag">LAYER 04</span><h3 style="margin-top:10px">艺术转译层</h3><p><b class="gold">收录：</b>宇宙空间、粒子、流体、凤鸟轨迹</p><p style="margin-top:8px"><b class="gold">呈现：</b>主叙事场景、生成式图形</p><p style="margin-top:8px"><b class="gold">原则：</b>明确标注为当代艺术创作，不冒充历史复原</p></div>
+    </div>
+    <div class="cols cols-2" style="margin-top:24px;gap:22px">
+      <div class="panel"><div class="subhead">调研计划</div><p>文本调研：十一篇原文、关键词、意象、情绪与注释｜馆藏调研：湖北省博物馆、荆州博物馆与公开考古资料｜地域调研：湖北及长江中游遗产｜用户调研：可用性测试与信息入口理解</p></div>
+      <div class="panel"><div class="subhead">湖北资源采集建议</div><p>湖北省博物馆「楚国八百年」与楚式漆器、编钟、玉器、竹简、帛画｜荆州楚纪南故城及湖北省文物考古研究院公开考古资料｜荆州及江汉平原相关博物馆楚墓出土器物</p></div>
+    </div>
+  </section>
+
+  <!-- 05 核心概念 -->
+  <section class="slide" data-title="核心概念与设计主张" data-en="CONCEPT & POSITIONING">
+    <div class="bg right" style="background-image:url('assets/phoenix_cosmos.jpg');opacity:.34"></div>
+    <div class="veil"></div><div class="frame"></div>
+    <div class="watermark">04</div>
+    <div class="kicker">04 / CONCEPT &amp; POSITIONING</div>
+    <h2>不塑神形，而显神意</h2>
+    <div class="en-title">Naming · Design Thesis · Conceptual Model</div>
+    <div class="rule"></div>
+    <div class="cols cols-55-45" style="gap:44px">
+      <div>
+        <div class="panel" style="margin-bottom:20px">
+          <h3>命名释义：《九歌·玄籁》 / THE COSMIC RESONANCE</h3>
+          <p><span class="gold">玄</span>指向幽深、玄远、不可穷尽的精神空间；<span class="gold">籁</span>指自然万物发出的声音与回响。「玄籁」为本项目原创组合命名，并非《九歌》原有篇名，也不作为古籍中的固定术语。</p>
+        </div>
+        <div class="subhead">核心概念模型</div>
+        <div class="row"><div class="num">玄</div><div class="rt">深空 · 太虚</div><div class="rd">宇宙纵深、负空间、远景雾层、低亮度光场</div></div>
+        <div class="row"><div class="num">籁</div><div class="rt">声音 · 回应</div><div class="rd">原创声景、风水声、低频共鸣、空间混响</div></div>
+        <div class="row"><div class="num">息</div><div class="rt">气息 · 流动</div><div class="rd">鼠标/触摸扰动、粒子流、云雾与水流变化</div></div>
+        <div class="row"><div class="num">序</div><div class="rt">章节 · 时序</div><div class="rd">滚动驱动叙事、章节索引、场景连续转场</div></div>
+      </div>
+      <div>
+        <div class="panel" style="border-color:rgba(163,140,101,.38)">
+          <h3>设计主张</h3>
+          <div class="quote">不塑神形，而显神意；<br>不绘万物，而使万物自鸣。</div>
+          <p style="margin-top:18px">云层聚散是云中君的场域，双水域相望承载湘君与湘夫人的情绪，光轨分合表达司命意象，日轮与山河呈现东君，幽谷风雨显现山鬼，断裂与铭记构成国殇。</p>
+        </div>
+        <div class="panel" style="margin-top:18px">
+          <h3>观者身份：聆听者</h3>
+          <p>观者不扮演屈原、巫者或具体神灵，而是以安静、非侵入的方式进入数字空间：滚动推进时序，鼠标或触摸扰动环境，点击打开诗歌与文化档案。用户并不「控制神灵」，只在场域中留下轻微气息。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 叙事结构与信息架构 -->
+  <section class="slide" data-title="叙事结构与信息架构" data-en="ARCHITECTURE">
+    <div class="bg" style="background-image:url('assets/nebula_violet.jpg');opacity:.2"></div>
+    <div class="veil"></div><div class="frame"></div>
+    <div class="watermark">05</div>
+    <div class="kicker">05 / WEB EXPERIENCE ARCHITECTURE</div>
+    <h2>连续宇宙舞台与三级信息架构</h2>
+    <div class="en-title">One Continuous Space · Three Modules · Emotional Curve</div>
+    <div class="rule"></div>
+    <div class="cols cols-40-60" style="gap:36px">
+      <div>
+        <div class="subhead">网站三大模块</div>
+        <div class="row"><div class="num">01</div><div class="rt">玄境 · 主叙事</div><div class="rd">太虚序幕、十一篇《九歌》、归寂尾声、十一枚场域印记索引</div></div>
+        <div class="row"><div class="num">02</div><div class="rt">遗响 · 文化档案</div><div class="rd">楚境地图、器物档案、文本档案、纹样转译实验室</div></div>
+        <div class="row"><div class="num">03</div><div class="rt">观序 · 项目说明</div><div class="rd">项目背景、研究方法、视觉系统、交互逻辑与制作过程</div></div>
+        <div class="subhead" style="margin-top:26px">全局导航原则</div>
+        <p class="body-text">首页全屏太虚宇宙与「入玄境」入口；顶部仅保留标识与音频开关；侧边十一枚场域印记为纵向章节索引；底部显示当前篇章与滚动提示。自由跳转只改变访问路径，不改变《九歌》原始篇序。</p>
+      </div>
+      <div class="panel">
+        <div class="subhead">叙事情绪与视觉能量曲线</div>
+        <svg viewBox="0 0 800 250" style="width:100%;height:230px;margin-top:8px">
+          <defs><linearGradient id="curveG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#657D70"/><stop offset=".45" stop-color="#A38C65"/><stop offset=".78" stop-color="#A74B3B"/><stop offset="1" stop-color="#D9D9CF"/></linearGradient></defs>
+          <line x1="20" y1="215" x2="780" y2="215" stroke="rgba(163,140,101,.28)"/>
+          <line x1="20" y1="120" x2="780" y2="120" stroke="rgba(163,140,101,.1)" stroke-dasharray="4 6"/>
+          <path d="M28,202 C95,196 118,145 170,140 C225,132 245,82 300,88 C355,94 380,58 435,66 C490,74 520,110 575,116 C630,122 650,28 700,42 C735,52 752,150 778,182" fill="none" stroke="url(#curveG)" stroke-width="2.4"/>
+          <g fill="#A74B3B"><circle cx="700" cy="42" r="5"/></g>
+          <g fill="#A38C65"><circle cx="28" cy="202" r="3.5"/><circle cx="170" cy="140" r="3.5"/><circle cx="300" cy="88" r="3.5"/><circle cx="435" cy="66" r="3.5"/><circle cx="575" cy="116" r="3.5"/><circle cx="778" cy="182" r="3.5"/></g>
+          <g font-size="11" fill="rgba(217,217,207,.72)" text-anchor="middle" font-family="Songti SC,SimSun,serif">
+            <text x="40" y="238">太虚</text><text x="170" y="238">东皇·云中</text><text x="300" y="238">大/少司命</text>
+            <text x="435" y="238">东君·湘水</text><text x="575" y="238">河伯·山鬼</text><text x="700" y="238" fill="#C96A56">国殇</text><text x="772" y="238">礼魂</text>
+          </g>
+          <text x="20" y="24" font-size="10" fill="rgba(163,140,101,.75)" letter-spacing="2">VISUAL ENERGY / EMOTION</text>
+        </svg>
+        <p class="body-text" style="margin-top:10px">由太虚的低能量静默逐层增强，在「国殇」形成集中冲击，随后经「礼魂」归零，首尾闭环返回太虚。场景不是孤立海报，而是同一数字宇宙舞台的连续变化。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 十一篇 I -->
+  <section class="slide" data-title="十一篇场域 · 迎神与生命" data-en="FIELDS 01—05">
+    <div class="bg" style="background-image:url('assets/yunzhong_mist.jpg');opacity:.12"></div>
+    <div class="veil"></div><div class="frame"></div>
+    <div class="watermark">06</div>
+    <div class="kicker">06 / ELEVEN SPIRITUAL FIELDS · I</div>
+    <h2>十一篇场域策划（01—05）</h2>
+    <div class="en-title">From Primordial Resonance to the Rising Sun</div>
+    <div class="rule" style="margin-bottom:22px"></div>
+    <div class="chapter-grid grid-5">
+      <article class="ch-card"><div class="ch-img" style="background-image:url('assets/taiyi_radiance.jpg')"><span class="ch-no">01</span></div><div class="ch-body"><h3>东皇太一</h3><div class="ch-sub">初始共鸣</div><div class="ch-verse">吉日兮辰良，<br>穆将愉兮上皇。</div><div class="ch-desc">无序星点渐成轨迹，远方光场展开；滚动聚气，点击节点开启原文与祭祀文化档案。</div></div></article>
+      <article class="ch-card"><div class="ch-img" style="background-image:url('assets/yunzhong_mist.jpg')"><span class="ch-no">02</span></div><div class="ch-body"><h3>云中君</h3><div class="ch-sub">云气流变</div><div class="ch-verse">灵连蜷兮既留，<br>烂昭昭兮未央。</div><div class="ch-desc">大尺度云海、远山与穿透光；鼠标牵引局部风场，云被拨开后重新聚合，不出现神像。</div></div></article>
+      <article class="ch-card"><div class="ch-img" style="background-image:url('assets/dasiming_orbit.jpg')"><span class="ch-no">03</span></div><div class="ch-body"><h3>大司命</h3><div class="ch-sub">阴阳命轨</div><div class="ch-verse">壹阴兮壹阳，<br>众莫知兮余所为。</div><div class="ch-desc">两组反向细线延伸与收敛，交点短亮；靠近光轨改变局部命运走向，滚动推进镜头。</div></div></article>
+      <article class="ch-card"><div class="ch-img" style="background-image:url('assets/shaosiming_grove.jpg')"><span class="ch-no">04</span></div><div class="ch-body"><h3>少司命</h3><div class="ch-sub">兰生之息</div><div class="ch-verse">悲莫悲兮生别离，<br>乐莫乐兮新相知。</div><div class="ch-desc">种子、兰草与根系缓慢生长，脉络连接为生命网络；触碰唤醒生长，表现萌生与相知。</div></div></article>
+      <article class="ch-card"><div class="ch-img" style="background-image:url('assets/dongjun_sunrise.jpg')"><span class="ch-no">05</span></div><div class="ch-body"><h3>东君</h3><div class="ch-sub">日曜天穹</div><div class="ch-verse">暾将出兮东方，<br>照吾槛兮扶桑。</div><div class="ch-desc">巨大日轮越过云海与山河，楚式凤鸟曲线化为贯穿天地的光轨；滚动控制日轮上升。</div></div></article>
+    </div>
+  </section>
+
+  <!-- 08 十一篇 II -->
+  <section class="slide" data-title="十一篇场域 · 水域与幽谷" data-en="FIELDS 06—09">
+    <div class="bg" style="background-image:url('assets/hebo_deep.jpg');opacity:.16"></div>
+    <div class="veil"></div><div class="frame"></div>
+    <div class="watermark">07</div>
+    <div class="kicker">06 / ELEVEN SPIRITUAL FIELDS · II</div>
+    <h2>十一篇场域策划（06—09）</h2>
+    <div class="en-title">Rivers, Autumn Waves, Deep Currents and the Mountain Valley</div>
+    <div class="rule" style="margin-bottom:24px"></div>
+    <div class="chapter-grid grid-4">
+      <article class="ch-card"><div class="ch-img" style="height:186px;background-image:url('assets/xiangjun_river.jpg')"><span class="ch-no">06</span></div><div class="ch-body"><h3>湘君</h3><div class="ch-sub">远水寻踪</div><div class="ch-verse">望夫君兮未来，<br>吹参差兮谁思！</div><div class="ch-desc">辽阔长河、微小舟影与月光倒影，舟影渐远至不可抵达处；划过水面泛起连续涟漪。</div></div></article>
+      <article class="ch-card"><div class="ch-img" style="height:186px;background-image:url('assets/xiangfuren_water.jpg')"><span class="ch-no">07</span></div><div class="ch-body"><h3>湘夫人</h3><div class="ch-sub">洞庭秋声</div><div class="ch-verse">袅袅兮秋风，<br>洞庭波兮木叶下。</div><div class="ch-desc">两片水域异向流动、秋叶缓落、远山镜像；左右拖动使水域短暂靠近，松开后再度分离。</div></div></article>
+      <article class="ch-card"><div class="ch-img" style="height:186px;background-image:url('assets/hebo_vortex.jpg')"><span class="ch-no">08</span></div><div class="ch-body"><h3>河伯</h3><div class="ch-sub">沧溟深流</div><div class="ch-verse">登昆仑兮四望，<br>心飞扬兮浩荡。</div><div class="ch-desc">宇宙河流贯穿远近层次并卷成涡旋；鼠标牵引漩涡中心，滚动控制下潜深度。</div></div></article>
+      <article class="ch-card"><div class="ch-img" style="height:186px;background-image:url('assets/shangui_gate.jpg')"><span class="ch-no">09</span></div><div class="ch-body"><h3>山鬼</h3><div class="ch-sub">幽谷寻灵</div><div class="ch-verse">表独立兮山之上，<br>云容容兮而在下。</div><div class="ch-desc">层叠山体、幽谷兰草、风雨与体积雾；悬停短暂显露山隙光点，移开即隐，不塑清晰肖像。</div></div></article>
+    </div>
+  </section>
+
+  <!-- 09 十一篇 III -->
+  <section class="slide" data-title="十一篇场域 · 国殇与礼魂" data-en="FIELDS 10—11">
+    <div class="bg" style="background-image:url('assets/guoshang_dusk.jpg');opacity:.2"></div>
+    <div class="veil"></div><div class="frame"></div>
+    <div class="watermark">08</div>
+    <div class="kicker">06 / ELEVEN SPIRITUAL FIELDS · III</div>
+    <h2>由神灵转向人，再归于太虚</h2>
+    <div class="en-title">For the Fallen · Rites of Return</div>
+    <div class="rule"></div>
+    <div class="cols cols-2" style="gap:26px">
+      <div class="panel" style="padding:0;overflow:hidden;border-color:rgba(167,75,59,.5)">
+        <div style="height:276px;background:url('assets/guoshang_field.jpg') center/cover;position:relative">
+          <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,15,25,.1),rgba(28,14,12,.92))"></div>
+          <div style="position:absolute;left:26px;top:22px;font-family:var(--latin);font-size:20px;color:var(--gold)">10</div>
+          <div style="position:absolute;right:28px;top:30px;font-family:var(--serif);font-size:29px;line-height:1.5;letter-spacing:.24em;color:#D99886;text-shadow:0 2px 16px #000">魂魄毅兮<br>为鬼雄</div>
+          <div style="position:absolute;left:26px;bottom:20px"><div style="font-family:var(--serif);font-size:26px;letter-spacing:.14em">国殇 <span class="vermilion" style="font-size:15px">｜断痕英魂</span></div><div style="font-family:var(--latin);font-size:11px;letter-spacing:.28em;color:rgba(217,217,207,.6)">FOR THE FALLEN</div></div>
+        </div>
+        <div style="padding:20px 26px 24px">
+          <div class="quote" style="font-size:19px;color:#C96A56;margin-bottom:10px">身既死兮神以灵，魂魄毅兮为鬼雄。</div>
+          <p>空旷战场、残旗与甲胄残影，连续光轨在此断裂；点击铭文逐行显现原文，低沉战鼓之后留出接近静默的留白。避免游戏化战斗与血腥表现。</p>
+        </div>
+      </div>
+      <div class="panel" style="padding:0;overflow:hidden;border-color:rgba(163,140,101,.42)">
+        <div style="height:276px;background:url('assets/lihun_return.jpg') center/cover;position:relative">
+          <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,15,25,.12),rgba(8,15,25,.9))"></div>
+          <div style="position:absolute;left:26px;top:22px;font-family:var(--latin);font-size:20px;color:var(--gold)">11</div>
+          <div style="position:absolute;left:26px;bottom:20px"><div style="font-family:var(--serif);font-size:26px;letter-spacing:.14em">礼魂 <span class="gold" style="font-size:15px">｜四时归息</span></div><div style="font-family:var(--latin);font-size:11px;letter-spacing:.28em;color:rgba(217,217,207,.6)">RITES OF RETURN</div></div>
+        </div>
+        <div style="padding:20px 26px 24px">
+          <div class="quote" style="font-size:19px;margin-bottom:10px">春兰兮秋菊，长无绝兮终古。</div>
+          <p>云、水、山、光与生命轨迹重新聚合，抽象凤鸟曲线穿越空间后消散为雾与微光；最后一次点击触发归寂，镜头拉远返回最初太虚，形成首尾闭环。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 视觉系统 -->
+  <section class="slide" data-title="视觉识别与动态美学" data-en="VISUAL IDENTITY">
+    <div class="bg" style="background-image:url('assets/motif_water.jpg');opacity:.1"></div>
+    <div class="veil"></div><div class="frame"></div>
+    <div class="watermark">09</div>
+    <div class="kicker">07 / VISUAL IDENTITY &amp; MOTION</div>
+    <h2>东方空灵主义 × 宇宙超现实主义</h2>
+    <div class="en-title">Chu Cultural Genes · Generative Art · Eleven Abstract Sigils</div>
+    <div class="rule"></div>
+    <div class="subhead">色彩体系</div>
+    <div class="swatches">
+      <div class="sw" style="background:#080F19"><span>深渊墨蓝<b>#080F19</b>深空与负空间</span></div>
+      <div class="sw" style="background:#17242D"><span>暗海青<b>#17242D</b>深层过渡</span></div>
+      <div class="sw light" style="background:#A7B6B4"><span>月影青灰<b>#A7B6B4</b>云雾远山</span></div>
+      <div class="sw light" style="background:#D9D9CF"><span>玉白<b>#D9D9CF</b>光线留白</span></div>
+      <div class="sw" style="background:#A74B3B"><span>楚朱<b>#A74B3B</b>国殇记忆</span></div>
+      <div class="sw light" style="background:#A38C65"><span>旧金<b>#A38C65</b>微光细节</span></div>
+      <div class="sw light" style="background:#657D70"><span>幽兰绿<b>#657D70</b>草木生命</span></div>
+    </div>
+    <div class="subhead">十一枚场域印记 <span class="muted" style="font-family:var(--sans);font-size:11px;letter-spacing:.1em">— 抽象精神意象，非神灵图标</span></div>
+    <div class="sigils" id="sigils"></div>
+    <div class="cols cols-2" style="margin-top:20px;gap:26px">
+      <p class="body-text"><b class="gold">构图原则：</b>极端尺度对比 · 大面积留白 · 多层空间纵深 · 非对称东方曲线（楚式漆绘与凤鸟意象的动态转译，不机械复制纹样） · 云/水/植物/山林/残片差异化材质。</p>
+      <p class="body-text"><b class="gold">字体与版式：</b>宋体主标题兼具古典气韵与清晰识别，英文克制衬线，正文高可读黑体；原文、注释与原创旁白明确分层。场景文字遵循「少而准」，长解释进入档案层。</p>
+    </div>
+  </section>
+
+  <!-- 11 交互设计 -->
+  <section class="slide" data-title="交互语言与体验设计" data-en="INTERACTION DESIGN">
+    <div class="bg" style="background-image:url('assets/motif_water.jpg');opacity:.12"></div>
+    <div class="veil"></div><div class="frame"></div>
+    <div class="watermark">10</div>
+    <div class="kicker">08 / INTERACTION &amp; UX</div>
+    <h2>四种统一的交互语法</h2>
+    <div class="en-title">Scroll as Time · Touch as Breath · Click as Inquiry · Sound as Resonance</div>
+    <div class="rule"></div>
+    <div class="lang-grid">
+      <div class="lang"><div class="ln">01</div><h3>滚动 ＝ 时序</h3><div class="meta">仪式随时间推进</div><p>垂直滚动驱动章节时间轴，镜头、色彩、粒子与章节状态连续插值变化；侧边印记允许自由跳转，并播放短时融合转场。</p></div>
+      <div class="lang"><div class="ln">02</div><h3>鼠标 / 触摸 ＝ 气息</h3><div class="meta">以微弱气息介入场域</div><p>轻柔扰动云雾、水纹、光线、命轨或植物生长；强度克制，不干扰文字阅读，也不让场景失控。</p></div>
+      <div class="lang"><div class="ln">03</div><h3>点击 ＝ 叩问</h3><div class="meta">主动询问文化信息</div><p>点击光场节点、种子、铭文等细节触发短动画，显示原文锚点或展开「遗响」文化档案。</p></div>
+      <div class="lang"><div class="ln">04</div><h3>声音 ＝ 共鸣</h3><div class="meta">以声场构建空间情绪</div><p>章节环境声与原创音乐按章节淡入淡出；不强制自动播放，用户主动开启后进入声景，始终保留静音按钮。</p></div>
+    </div>
+    <div class="panel">
+      <div class="subhead">体验节奏、适配与舒适性</div>
+      <p>每个场景至少保留一个「静止可观看」状态，允许停留、回看与跳过，重大情绪节点留出静默但不强迫等待；移动端以触摸拖动与设备性能检测替代鼠标，高负载场景切换轻量粒子或预渲染；提供跳过动画、减少动态效果、键盘导航与清晰文字对比度。</p>
+    </div>
+  </section>
+
+  <!-- 12 遗响与产业链 -->
+  <section class="slide" data-title="文化档案与产业链" data-en="ARCHIVE & VALUE CHAIN">
+    <div class="bg right" style="background-image:url('assets/motif_dragon.jpg');opacity:.14"></div>
+    <div class="veil"></div><div class="frame"></div>
+    <div class="watermark">11</div>
+    <div class="kicker">09 / ARCHIVE &amp; CULTURAL VALUE CHAIN</div>
+    <h2>「遗响」数字档案与产业链转化</h2>
+    <div class="en-title">Cultural Archive · Dual-Layer Map · Five-Stage Value Chain</div>
+    <div class="rule"></div>
+    <div class="cols cols-55-45" style="gap:34px">
+      <div>
+        <div class="subhead">「遗响」五大子模块</div>
+        <div class="row"><div class="num">01</div><div class="rt">楚境地图</div><div class="rd">湖北楚文化遗址、博物馆、长江中游文化景观；定位浏览、资源筛选、来源追溯</div></div>
+        <div class="row"><div class="num">02</div><div class="rt">文物档案</div><div class="rd">漆器、青铜器、玉器、乐器、竹简、帛画；名称、年代、材质与馆藏/出土来源</div></div>
+        <div class="row"><div class="num">03</div><div class="rt">文本档案</div><div class="rd">《九歌》十一篇原文、注释与意象关键词；原文与阐释严格区分</div></div>
+        <div class="row"><div class="num">04</div><div class="rt">纹样转译实验室</div><div class="rd">凤鸟、龙蛇、云气、漆绘曲线；从文物图像到线稿、路径、粒子与动态资产</div></div>
+        <div class="row"><div class="num">05</div><div class="rt">设计研究档案</div><div class="rd">调研记录、设计决策、交互测试与修改，呈现全流程方法</div></div>
+        <div class="panel" style="margin-top:16px;border-color:rgba(167,75,59,.42)"><p style="font-size:13px"><b class="vermilion">地图双图层原则：</b>A 真实遗产层标注可核查遗址、博物馆与藏品来源；B 文学意象层呈现湘水、沅水、洞庭、昆仑等诗歌空间。文学意象地点不可标为已考古确认的祭祀地点，每个条目须附来源说明与资料时间。</p></div>
+      </div>
+      <div>
+        <div class="subhead">文化产业链关系</div>
+        <div class="flow">
+          <div class="flow-item"><span class="fn">01</span><span class="ft">文化资源采集</span><span class="fd">古籍、文物、遗址与展览资料 → 数字资源目录、版权清单</span></div>
+          <div class="flow-item"><span class="fn">02</span><span class="ft">数字化与研究</span><span class="fd">图像采集、三维资料、文本整理 → 数字档案与视觉素材库</span></div>
+          <div class="flow-item"><span class="fn">03</span><span class="ft">内容与产品设计</span><span class="fd">叙事脚本、网页交互、生成影像 → 沉浸式网页与线上专题展</span></div>
+          <div class="flow-item"><span class="fn">04</span><span class="ft">体验与传播</span><span class="fd">博物馆导览、校园教育、公共传播 → 数字导览与教学资源</span></div>
+          <div class="flow-item"><span class="fn">05</span><span class="ft">衍生转化</span><span class="fd">视觉授权、文创开发、展览合作 → 图书海报与文化产品</span></div>
+        </div>
+        <p class="body-text" style="margin-top:16px">应用定位以<span class="gold">公共文化传播、数字展览与教育体验</span>为优先；文创、授权及商业合作属后续拓展路径，须在获得素材授权与合作许可后实施。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13 技术方案与制作流程 -->
+  <section class="slide" data-title="技术方案与制作流程" data-en="TECH & PRODUCTION">
+    <div class="bg" style="background-image:url('assets/taiyi_radiance.jpg');opacity:.14"></div>
+    <div class="veil"></div><div class="frame"></div>
+    <div class="watermark">12</div>
+    <div class="kicker">10 / TECHNOLOGY &amp; PRODUCTION</div>
+    <h2>推荐技术架构与十周制作排期</h2>
+    <div class="en-title">Real-time Graphics · Scroll Timeline · Spatial Audio · Iterative Workflow</div>
+    <div class="rule"></div>
+    <div class="cols cols-40-60" style="gap:32px">
+      <div>
+        <div class="subhead">推荐技术栈</div>
+        <div class="row"><div class="rt">Three.js</div><div class="rd">三维场景、相机、空间纵深与粒子主框架</div></div>
+        <div class="row"><div class="rt">WebGL / GLSL</div><div class="rd">云雾、星云、光场、流体与自定义材质</div></div>
+        <div class="row"><div class="rt">GSAP + ScrollTrigger</div><div class="rd">滚动时间轴、章节推进、镜头与转场</div></div>
+        <div class="row"><div class="rt">Web Audio API</div><div class="rd">声音播放、音量控制与章节淡入淡出</div></div>
+        <div class="row"><div class="rt">Blender</div><div class="rd">抽象山川与可复用轻量场景资产</div></div>
+        <div class="row"><div class="rt">TouchDesigner</div><div class="rd">实时粒子实验、视觉测试与现场演示</div></div>
+        <div class="panel" style="margin-top:16px"><div class="subhead">性能与兼容策略</div><p style="font-size:13px">场景按需加载 · 桌面/移动端分级视觉 · 帧率不足时降级粒子与后处理 · 关闭动画或音频时原文与档案仍完整可读。</p></div>
+      </div>
+      <div>
+        <div class="subhead">全流程制作阶段（建议周期 10 周）</div>
+        <div class="stage-row">
+          <div class="stage"><b>01</b><strong>资料与调研</strong><em>第 1 周</em></div>
+          <div class="stage"><b>02</b><strong>概念与叙事</strong><em>第 2 周</em></div>
+          <div class="stage"><b>03</b><strong>视觉系统</strong><em>第 3 周</em></div>
+          <div class="stage"><b>04</b><strong>网页原型</strong><em>第 4 周</em></div>
+          <div class="stage"><b>05</b><strong>场景制作</strong><em>第 5—6 周</em></div>
+          <div class="stage"><b>06</b><strong>网页开发</strong><em>第 7—8 周</em></div>
+          <div class="stage"><b>07</b><strong>测试迭代</strong><em>第 9 周</em></div>
+          <div class="stage"><b>08</b><strong>展示交付</strong><em>第 10 周</em></div>
+        </div>
+        <div class="panel" style="margin-top:22px;border-color:rgba(163,140,101,.4)">
+          <div class="subhead">首轮原型范围</div>
+          <div class="quote" style="font-size:24px;margin-bottom:10px">太虚 → 东皇太一 → 云中君</div>
+          <p>先建立宇宙深度、第一道共鸣、云海空间与连续转场，再将同一套视觉规则扩展至其余篇章。周期为建议排期，可根据课程实际截止时间调整，不代表已完成工作。</p>
+        </div>
+        <div class="panel" style="margin-top:16px">
+          <div class="subhead">每幕体验规划</div>
+          <p>十一篇建议体验时长 35—65 秒（东皇太一 35—45s、云中君 40—45s、大/少司命 40—50s、东君 45—55s、湘君/湘夫人/河伯 40—50s、山鬼 45—55s、国殇 55—65s、礼魂 45—55s），实际由用户滚动速度决定。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14 测试评估与成果 -->
+  <section class="slide" data-title="测试评估与最终成果" data-en="EVALUATION & DELIVERY">
+    <div class="bg" style="background-image:url('assets/guoshang_dusk.jpg');opacity:.12"></div>
+    <div class="veil"></div><div class="frame"></div>
+    <div class="watermark">13</div>
+    <div class="kicker">11 / EVALUATION &amp; DELIVERY</div>
+    <h2>测试评估、风险控制与成果交付</h2>
+    <div class="en-title">Usability · Cultural Credibility · Exhibition Deliverables</div>
+    <div class="rule"></div>
+    <div class="subhead">用户测试六维度（探索性测试，以发现问题为目标）</div>
+    <div class="dim-grid">
+      <div class="dim"><b>叙事理解</b><span>能否说出主要体验路径与章节关系</span></div>
+      <div class="dim"><b>导航可用性</b><span>能否找到章节索引、返回与档案入口</span></div>
+      <div class="dim"><b>交互可理解性</b><span>滚动、气息、叩问与声音含义是否清晰</span></div>
+      <div class="dim"><b>视觉舒适度</b><span>动画速度、亮度与对比度是否适宜</span></div>
+      <div class="dim"><b>文化可信度</b><span>能否区分原文、研究解释与艺术想象</span></div>
+      <div class="dim"><b>设备适配</b><span>不同屏幕下的帧率、加载与兼容性</span></div>
+    </div>
+    <div class="cols cols-2" style="margin-top:20px;gap:24px">
+      <div class="panel"><div class="subhead">主要风险与应对</div><p><b class="gold">文化误读</b> → 分层标注文献、解释与转译｜<b class="gold">原文错误</b> → 选定底本逐篇校对｜<b class="gold">视觉同质化</b> → 十一种空间材质与运动逻辑｜<b class="gold">性能过载</b> → 按需加载与分级渲染｜<b class="gold">交互打断叙事</b> → 轻量扰动与双模式导航｜<b class="gold">版权授权</b> → 自制素材与授权记录。</p></div>
+      <div class="panel"><div class="subhead">最终成果与三张展板规划</div><p><b class="gold">交付：</b>可访问网页、视觉系统与十一枚印记、动态影像与录屏、可追溯文化档案、答辩文稿与课程成果包。</p><p style="margin-top:8px"><b class="gold">展板一</b> 文化研究与概念构建｜<b class="gold">展板二</b> 网页交互与产品设计｜<b class="gold">展板三</b> 数字艺术与沉浸式体验。</p></div>
+    </div>
+  </section>
+
+  <!-- 15 结尾 -->
+  <section class="slide ending" data-title="结束 · 敬请指正" data-en="THE END">
+    <div class="bg" style="background-image:url('assets/void_nebula.jpg')"></div>
+    <div class="cover-side" style="opacity:.36"></div><div class="veil"></div><div class="frame"></div>
+    <div class="kicker" style="justify-content:center">THE COSMIC RESONANCE · PROJECT PROPOSAL</div>
+    <div style="font-family:var(--serif);font-size:62px;letter-spacing:.22em;color:#EFEDE4">九歌·玄籁</div>
+    <div class="ending-quote">以气息为引，以时序为线，以天地万物为境。<br>不塑神形，而显神意；不绘万物，而使万物自鸣。</div>
+    <div class="ending-en">天地未言，万物先鸣</div>
+    <a class="ending-link" href="../index.html">进入主叙事网页 · 玄境 ↗</a>
+    <div style="margin-top:42px;font-size:12px;letter-spacing:.28em;color:rgba(167,182,180,.6)">汇报完毕 · 敬请指正</div>
+  </section>
+
+  <!-- 目录 -->
+  <div id="overview">
+    <h3>演示目录</h3><div class="ov-en">CONTENTS · 15 SLIDES</div>
+    <button class="ov-close" id="ovClose">关闭 ESC</button>
+    <div class="ov-grid" id="ovGrid"></div>
+  </div>
+
+  <!-- HUD -->
+  <div id="hud">
+    <div class="hud-brand">九歌·玄籁 &nbsp;|&nbsp; THE COSMIC RESONANCE</div>
+    <div class="hud-center"><span id="hudNum">01 / 15</span><div class="hud-bar"><i id="hudBar"></i></div><span id="hudTitle">封面</span></div>
+    <div class="hud-tools">
+      <button id="btnPrev" title="上一页 ←">‹ 上一页</button>
+      <button id="btnNext" title="下一页 →">下一页 ›</button>
+      <button id="btnOv" title="演示目录 G">目录</button>
+      <button id="btnFs" title="全屏 F">全屏</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var SIGILS = [
+    '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="12" cy="12" r="0.9" fill="currentColor" stroke="none"/>',
+    '<path d="M3 15.5c3.2-4.2 5.6-4.2 8.4-1.2 2.4 2.6 4.8 2.2 9.6-3.8"/><path d="M4 9.8c3.4-2.6 6.2-2 8.4.8 2 2.5 4.6 2.3 7.6-1"/>',
+    '<path d="M4 18c4.5 0 5.2-12 9.5-12 2.6 0 3 4.5 6.5 4.5"/><path d="M4 6c4.6 0 5.4 12 9.8 12 2.5 0 3.1-4.5 6.2-4.5"/>',
+    '<path d="M12 20V7"/><path d="M12 14C8.6 13.4 6.5 10.8 6.2 7.4c3.4.5 5.3 2.8 5.8 6.6Z"/><path d="M12 11.5c3.3-.5 5.3-2.8 5.7-6.1-3.4.5-5.2 2.6-5.7 6.1Z"/>',
+    '<path d="M5.5 16a6.5 6.5 0 0 1 13 0"/><path d="M3 16h18"/><path d="M12 3.5v2.2M5.2 6.8l1.5 1.5M18.8 6.8l-1.5 1.5M2.8 11.5h2M19.2 11.5h2"/>',
+    '<path d="M2.5 15.5c2.6-1.5 4.4-1.5 7 0s4.4 1.5 7 0 3.5-1.2 5-.4"/><path d="M2.5 19c2.6-1.4 4.4-1.4 7 0s4.4 1.4 7 0 3.5-1.1 5-.3"/><path d="M8.8 10.2c2.2 1.4 5.6 1.4 7.8 0l-1.1 2.1H9.9L8.8 10.2Z"/><path d="M12.5 4.6v5.2"/>',
+    '<path d="M2.5 13.5c2.4-1.3 4.2-1.3 6.6 0"/><path d="M14.9 13.5c2.4-1.3 4.2-1.3 6.6 0"/><path d="M2.5 17c2.4-1.3 4.2-1.3 6.6 0"/><path d="M14.9 17c2.4-1.3 4.2-1.3 6.6 0"/><path d="M12 4.5c1.8 2.3 1.8 4.4 0 6.4-1.8-2-1.8-4.1 0-6.4Z"/>',
+    '<path d="M12 12c0-2 1.8-3.2 3.5-2.6 2 .7 2.5 3.4 1 5-1.9 2-5.3 1.7-7-.4-2-2.4-1.5-6.1 1.2-7.8 3-1.9 7.1-.7 8.8 2.5"/>',
+    '<path d="M2 18.5 8 9.5l3.2 4.6L15.5 6l6.5 12.5"/><path d="M3.5 20.5c4-1.6 7.5-1.6 11 0s5.5 1.2 6 .8"/>',
+    '<path d="M7 3.5v5.2M7 12.2v8.3"/><path d="M12 4v3.4M12 11.4v3.2M12 18.2v1.8"/><path d="M17 3.5v7.8M17 15v5.5"/><path d="M4.5 10.2l3 1.2M14.5 9l4.5-1.4"/>',
+    '<path d="M3.5 15.5c4.5-6.5 9-8.5 17-8.5-3 3-4.5 5.2-4.5 7.5 0 1.6 1.3 2.8 3 3-4.8 1.2-9.8-.3-15.5-2Z"/><path d="M5 18c4.2-.5 7.2-2.2 9.5-5"/>'
+  ];
+  var NAMES = ['东皇太一','云中君','大司命','少司命','东君','湘君','湘夫人','河伯','山鬼','国殇','礼魂'];
+  var SUBS  = ['初始共鸣','云气流变','阴阳命轨','兰生之息','日曜天穹','远水寻踪','洞庭秋声','沧溟深流','幽谷寻灵','断痕英魂','四时归息'];
+  var sigilsEl = document.getElementById('sigils');
+  SIGILS.forEach(function(path,i){
+    var d = document.createElement('div'); d.className='sigil';
+    d.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">'+path+'</svg><em>'+NAMES[i]+'</em><i>'+SUBS[i]+'</i>';
+    sigilsEl.appendChild(d);
+  });
+
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var total = slides.length, cur = 0, lock = false;
+  var hudNum = document.getElementById('hudNum'), hudTitle = document.getElementById('hudTitle');
+  var hudBar = document.getElementById('hudBar'), progress = document.getElementById('progress');
+  var overview = document.getElementById('overview'), ovGrid = document.getElementById('ovGrid');
+  var deck = document.getElementById('deck');
+
+  function fit(){
+    var s = Math.min(window.innerWidth/1600, window.innerHeight/900);
+    deck.style.setProperty('--scale', s);
+  }
+  window.addEventListener('resize', fit); fit();
+
+  slides.forEach(function(sl,i){
+    var b = document.createElement('button'); b.className='ov-card';
+    b.innerHTML = '<b>'+String(i+1).padStart(2,'0')+'</b><span>'+(sl.dataset.title||'')+'</span><em>'+(sl.dataset.en||'')+'</em>';
+    b.addEventListener('click', function(){ go(i); toggleOv(false); });
+    ovGrid.appendChild(b);
+  });
+  var ovCards = Array.prototype.slice.call(ovGrid.children);
+
+  function go(n){
+    n = Math.max(0, Math.min(total-1, n));
+    if(n===cur && slides[n].classList.contains('active')) return;
+    slides[cur].classList.remove('active');
+    cur = n;
+    slides[cur].classList.add('active');
+    var pct = (cur+1)/total*100;
+    progress.style.width = pct+'%';
+    hudBar.style.width = pct+'%';
+    hudNum.textContent = String(cur+1).padStart(2,'0')+' / '+String(total).padStart(2,'0');
+    hudTitle.textContent = slides[cur].dataset.title || '';
+    ovCards.forEach(function(c,i){ c.classList.toggle('current', i===cur); });
+    if(location.hash !== '#'+(cur+1)) history.replaceState(null,'','#'+(cur+1));
+  }
+  function step(d){ lock=true; go(cur+d); setTimeout(function(){lock=false;}, 520); }
+  function toggleOv(force){
+    var open = force===undefined ? !overview.classList.contains('open') : force;
+    overview.classList.toggle('open', open);
+  }
+
+  document.getElementById('btnPrev').addEventListener('click', function(){ step(-1); });
+  document.getElementById('btnNext').addEventListener('click', function(){ step(1); });
+  document.getElementById('btnOv').addEventListener('click', function(){ toggleOv(); });
+  document.getElementById('ovClose').addEventListener('click', function(){ toggleOv(false); });
+  document.getElementById('btnFs').addEventListener('click', function(){
+    if(!document.fullscreenElement){ document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); }
+    else { document.exitFullscreen && document.exitFullscreen(); }
+  });
+
+  document.addEventListener('keydown', function(e){
+    if(overview.classList.contains('open')){
+      if(e.key==='Escape' || e.key==='g' || e.key==='G'){ toggleOv(false); }
+      return;
+    }
+    var k = e.key;
+    if(k==='ArrowRight'||k==='ArrowDown'||k===' '||k==='PageDown'){ e.preventDefault(); step(1); }
+    else if(k==='ArrowLeft'||k==='ArrowUp'||k==='PageUp'){ e.preventDefault(); step(-1); }
+    else if(k==='Home'){ e.preventDefault(); go(0); }
+    else if(k==='End'){ e.preventDefault(); go(total-1); }
+    else if(k==='g'||k==='G'){ toggleOv(true); }
+    else if(k==='f'||k==='F'){ document.getElementById('btnFs').click(); }
+  });
+
+  var wheelTs = 0;
+  window.addEventListener('wheel', function(e){
+    if(overview.classList.contains('open') || lock) return;
+    var now = Date.now();
+    if(now - wheelTs < 620) return;
+    if(Math.abs(e.deltaY) < 12) return;
+    wheelTs = now; step(e.deltaY > 0 ? 1 : -1);
+  }, {passive:true});
+
+  var touchY = null;
+  window.addEventListener('touchstart', function(e){ touchY = e.touches[0].clientY; }, {passive:true});
+  window.addEventListener('touchend', function(e){
+    if(touchY===null || overview.classList.contains('open')) return;
+    var dy = touchY - e.changedTouches[0].clientY; touchY = null;
+    if(Math.abs(dy) > 48) step(dy > 0 ? 1 : -1);
+  }, {passive:true});
+
+  window.addEventListener('hashchange', function(){
+    var m = location.hash.match(/^#(\d+)$/);
+    if(m) go(parseInt(m[1],10)-1);
+  });
+  var init = location.hash.match(/^#(\d+)$/);
+  go(init ? parseInt(init[1],10)-1 : 0);
+
+  /* 低密度星尘背景 */
+  var cv = document.getElementById('starfield'), ctx = cv.getContext('2d');
+  var stars = [];
+  function resizeStars(){
+    cv.width = window.innerWidth; cv.height = window.innerHeight;
+    stars = []; var count = Math.min(90, Math.floor(cv.width*cv.height/18000));
+    for(var i=0;i<count;i++) stars.push({
+      x:Math.random()*cv.width, y:Math.random()*cv.height,
+      r:Math.random()*1.3+.25, a:Math.random()*.45+.12,
+      s:Math.random()*.008+.002, p:Math.random()*Math.PI*2
+    });
+  }
+  resizeStars(); window.addEventListener('resize', resizeStars);
+  function paint(){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    for(var i=0;i<stars.length;i++){
+      var st = stars[i]; st.p += st.s;
+      var alpha = st.a*(.55+.45*Math.sin(st.p));
+      ctx.beginPath(); ctx.arc(st.x,st.y,st.r,0,Math.PI*2);
+      ctx.fillStyle = 'rgba(217,217,207,'+alpha.toFixed(3)+')'; ctx.fill();
+    }
+    requestAnimationFrame(paint);
+  }
+  paint();
+})();
+</script>
+</body>
+</html>

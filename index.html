@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>九歌·玄籁 — THE COSMIC RESONANCE</title>
+<meta name="description" content="天地未言，万物先鸣。湖北楚文化数字再生与沉浸式交互叙事网页。">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="entering">
+
+<canvas id="scene"></canvas>
+<canvas id="particles"></canvas>
+<div class="vignette"></div>
+<div class="scroll-track" id="scrollTrack"></div>
+
+<!-- 入场幕 -->
+<div class="veil" id="veil">
+  <div class="veil-inner">
+    <div class="veil-kicker">The Cosmic Resonance</div>
+    <h1 class="veil-title">九歌·玄籁</h1>
+    <div class="veil-sub">天地未言，万物先鸣</div>
+    <div class="veil-line"></div>
+    <div class="veil-enter" id="veilEnter"><span class="ring">↓</span> 入 玄 境 · 启 声</div>
+  </div>
+  <div class="veil-foot">湖北楚文化数字再生与沉浸式交互叙事 · 课程作业呈现</div>
+</div>
+
+<!-- 顶栏 -->
+<header class="topbar" id="topbar">
+  <div class="brand">
+    <span class="brand-cn">九歌·玄籁</span>
+    <span class="brand-en">The Cosmic Resonance</span>
+  </div>
+  <nav class="topnav">
+    <button data-view="experience">玄境</button>
+    <button data-view="archive">遗响</button>
+    <button data-view="project">观序</button>
+  </nav>
+  <div class="tools">
+    <button class="tool-btn" id="soundBtn" title="开启 / 关闭音景"><span class="dot"></span><span class="txt">启声</span></button>
+    <button class="tool-btn" id="skipBtn" title="越至下一章">越章</button>
+  </div>
+</header>
+
+<!-- 十一枚场域印记 -->
+<aside class="sigils" id="sigils" aria-label="章节导航"></aside>
+
+<!-- 叙事文字层 -->
+<main class="narrative" id="narrative"></main>
+
+<!-- 国殇铭文 -->
+<div class="inscription" id="inscription">魂魄毅兮<br>为鬼雄</div>
+
+<!-- 底部 HUD -->
+<div class="hud" id="hud">
+  <div class="hud-left"><span class="idx" id="hudIdx">序 / 13</span><span id="hudTitle">太虚 · 天地未生</span></div>
+  <div class="hud-center"><div class="hud-fill" id="hudFill"></div></div>
+  <div class="hud-right" id="hudHint">缓缓下滚，光自虚空中苏醒</div>
+  <div class="hud-scroll" id="hudScroll"><span>向 下 滚 动</span><span class="arrow"></span></div>
+</div>
+
+<!-- 遗响 / 文化数字档案 -->
+<section class="view" id="viewArchive">
+  <button class="view-close" aria-label="返回玄境">返回</button>
+  <div class="view-inner">
+    <div class="view-head">
+      <div class="view-kicker">02 / Cultural Archive</div>
+      <h2 class="view-title">遗响</h2>
+      <p class="view-desc">作品背后的真实楚文化资料与数字转译过程。本空间严格区分「原始文献」「学术解释」与「原创艺术设计」，以回应长江文化景观遗产数字应用的课程要求。</p>
+    </div>
+
+    <!-- 01 楚境地图 -->
+    <div class="sec">
+      <div class="sec-head"><span class="sec-no">01</span><h3 class="sec-title">楚境地图</h3><span class="sec-en">Map of Chu Cultural Landscape</span></div>
+      <p class="prose">以湖北及长江中游为主要研究范围，建立楚文化遗产数字地图。地图中<em>实心金圆</em>标记真实遗址、考古发现与馆藏机构，<em>空心菱形</em>标记《九歌》文本关联的文学地理意象，二者采用不同标记体系，不作等同。</p>
+      <div class="map-wrap">
+        <svg class="map-svg" viewBox="0 0 800 420" role="img" aria-label="楚文化与九歌意象示意地图">
+          <defs>
+            <linearGradient id="waterG" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#A7B6B4" stop-opacity=".12"/>
+              <stop offset="100%" stop-color="#A7B6B4" stop-opacity=".35"/>
+            </linearGradient>
+          </defs>
+          <g stroke="#A7B6B4" stroke-opacity=".10" fill="none">
+            <path d="M0 70H800M0 140H800M0 210H800M0 280H800M0 350H800"/>
+            <path d="M100 0V420M200 0V420M300 0V420M400 0V420M500 0V420M600 0V420M700 0V420"/>
+          </g>
+          <!-- 长江 -->
+          <path d="M18 232 C110 218, 180 196, 250 204 S380 214, 465 206 S610 178, 782 192" fill="none" stroke="url(#waterG)" stroke-width="14" stroke-linecap="round"/>
+          <path d="M18 232 C110 218, 180 196, 250 204 S380 214, 465 206 S610 178, 782 192" fill="none" stroke="#A7B6B4" stroke-opacity=".45" stroke-width="1"/>
+          <!-- 汉水 -->
+          <path d="M262 18 C300 78, 360 120, 465 206" fill="none" stroke="#A7B6B4" stroke-opacity=".35" stroke-width="1.2"/>
+          <!-- 湘水 -->
+          <path d="M430 366 C420 330, 400 300, 392 266" fill="none" stroke="#A7B6B4" stroke-opacity=".35" stroke-width="1.2"/>
+          <!-- 洞庭湖示意 -->
+          <ellipse cx="365" cy="306" rx="46" ry="24" fill="#A7B6B4" fill-opacity=".07" stroke="#A7B6B4" stroke-opacity=".28" stroke-width="1"/>
+          <text x="365" y="310" text-anchor="middle" fill="#A7B6B4" fill-opacity=".55" font-size="10" letter-spacing="3">洞庭</text>
+          <text x="108" y="270" fill="#A7B6B4" fill-opacity=".4" font-size="10" letter-spacing="4">长 江</text>
+          <text x="310" y="96" fill="#A7B6B4" fill-opacity=".4" font-size="10" letter-spacing="4">汉 水</text>
+
+          <!-- 真实遗址与馆藏（实心金圆） -->
+          <g fill="#A38C65">
+            <circle cx="232" cy="200" r="4"/><circle cx="216" cy="226" r="4"/>
+            <circle cx="272" cy="168" r="4"/><circle cx="286" cy="150" r="4"/>
+            <circle cx="244" cy="214" r="4"/><circle cx="240" cy="194" r="4"/>
+            <circle cx="396" cy="152" r="4"/><circle cx="522" cy="218" r="4"/>
+            <circle cx="466" cy="204" r="4"/><circle cx="392" cy="356" r="4"/>
+          </g>
+          <g fill="#D9D9CF" fill-opacity=".72" font-size="10" letter-spacing="1.5" font-family="serif">
+            <text x="108" y="174">纪南城 · 郢都</text>
+            <text x="94" y="252">熊家冢楚墓</text>
+            <text x="286" y="166">包山楚墓</text>
+            <text x="300" y="144">郭店楚墓</text>
+            <text x="128" y="226">望山楚墓</text>
+            <text x="262" y="176">荆州博物馆</text>
+            <text x="408" y="146">曾侯乙墓 · 随州</text>
+            <text x="534" y="214">铜绿山 · 黄石</text>
+            <text x="478" y="192">湖北省博物馆</text>
+            <text x="404" y="362">长沙楚墓（帛画）</text>
+          </g>
+
+          <!-- 文学地理意象（空心菱形） -->
+          <g fill="none" stroke="#A7B6B4" stroke-opacity=".8" stroke-width="1">
+            <path d="M440 268l5 5-5 5-5-5z"/>
+            <path d="M446 344l5 5-5 5-5-5z"/>
+            <path d="M492 336l5 5-5 5-5-5z"/>
+            <path d="M112 92l5 5-5 5-5-5z"/>
+          </g>
+          <g fill="#A7B6B4" fill-opacity=".6" font-size="10" letter-spacing="1.5" font-family="serif">
+            <text x="454" y="274">云梦泽</text>
+            <text x="460" y="350">湘水</text>
+            <text x="506" y="342">汨罗</text>
+            <text x="126" y="98">昆仑（神话意象）</text>
+          </g>
+        </svg>
+        <div class="map-legend">
+          <span><i class="mk-site"></i> 真实楚文化遗址 / 考古发现 / 馆藏</span>
+          <span><i class="mk-text"></i> 《九歌》文献关联地理与神话意象</span>
+          <span><i class="mk-river"></i> 水系与地理脉络</span>
+        </div>
+      </div>
+      <div class="note">说明：本图为叙事研究示意，非测绘地图。「昆仑」在《九歌·河伯》中属神话地理意象，不与现实遗址混同；长沙楚帛画出土地属楚文化分布范围，标注以区分行政区划。</div>
+    </div>
+
+    <!-- 02 楚器档案 -->
+    <div class="sec">
+      <div class="sec-head"><span class="sec-no">02</span><h3 class="sec-title">楚器档案</h3><span class="sec-en">Artifacts of Chu</span></div>
+      <p class="prose">收集真实楚文化器物，记录名称、年代、材质、出处、纹样特征与馆藏来源，作为视觉转译的物质依据。</p>
+      <div class="grid-3" style="margin-top:32px">
+        <div class="card"><h4>曾侯乙编钟</h4><div class="card-en">Bronze Chime Bells</div><p>战国早期青铜礼乐器，六十五件成套，一钟双音，十二律俱全，代表先秦乐律巅峰。</p><div class="meta">年代：战国早期<br>出土：1978 年湖北随州曾侯乙墓<br>馆藏：湖北省博物馆</div></div>
+        <div class="card"><h4>越王勾践剑</h4><div class="card-en">Sword of Goujian</div><p>春秋晚期青铜剑，铭「越王鸠浅自作用剑」，出土于楚墓，见证楚越交流。</p><div class="meta">年代：春秋晚期<br>出土：1965 年湖北江陵望山一号楚墓<br>馆藏：湖北省博物馆</div></div>
+        <div class="card"><h4>虎座鸟架鼓</h4><div class="card-en">Bird-and-Tiger Drum</div><p>楚式木胎漆器典型，双凤立于虎座之上，体现楚人崇凤与巫祭乐舞传统。</p><div class="meta">年代：战国<br>材质：木胎漆绘<br>馆藏：荆州博物馆等</div></div>
+        <div class="card"><h4>楚帛画二幅</h4><div class="card-en">Silk Paintings of Chu</div><p>《人物龙凤图》《人物御龙图》，绢本墨绘，丧葬引魂升天题材，早期绘画实物。</p><div class="meta">年代：战国<br>出土：湖南长沙楚墓<br>馆藏：湖南博物院</div></div>
+        <div class="card"><h4>郭店 · 包山楚简</h4><div class="card-en">Bamboo Slips</div><p>战国竹简文献，含《老子》《太一生水》及卜筮祭祷记录，是研究楚地思想与祭仪的一手材料。</p><div class="meta">年代：战国中晚期<br>出土：湖北荆门郭店、包山楚墓<br>馆藏：荆门市博物馆等</div></div>
+        <div class="card"><h4>楚式漆器与玉器</h4><div class="card-en">Lacquerware &amp; Jade</div><p>凤纹漆耳杯、漆盒与玉龙佩、谷纹璧，以流动曲线与云气纹构成楚式视觉基因。</p><div class="meta">年代：春秋战国<br>材质：木胎髹漆 / 玉石<br>出土：湖北多地楚墓</div></div>
+      </div>
+    </div>
+
+    <!-- 03 纹样转译实验室 -->
+    <div class="sec">
+      <div class="sec-head"><span class="sec-no">03</span><h3 class="sec-title">纹样转译实验室</h3><span class="sec-en">Pattern Translation Lab</span></div>
+      <p class="prose">从真实器物到网页场域的数字化路径：不直接复制文物图像，而是提取其运动势能与精神意象，重构为可交互的光、气与粒子语言。</p>
+      <div class="flow">
+        <div class="flow-step"><div class="n">01</div><div class="t">真实器物</div><div class="d">漆器 · 青铜 · 帛画</div></div>
+        <div class="flow-step"><div class="n">02</div><div class="t">图像采集</div><div class="d">形态与纹样记录</div></div>
+        <div class="flow-step"><div class="n">03</div><div class="t">纹样提取</div><div class="d">凤鸟 · 云气 · 龙蛇</div></div>
+        <div class="flow-step"><div class="n">04</div><div class="t">图形重构</div><div class="d">抽象线形与印记</div></div>
+        <div class="flow-step"><div class="n">05</div><div class="t">粒子生成</div><div class="d">场域 · 光轨 · 流变</div></div>
+        <div class="flow-step"><div class="n">06</div><div class="t">网页视觉应用</div><div class="d">实时交互叙事</div></div>
+      </div>
+      <div class="pattern-row">
+        <div class="pattern-item"><svg viewBox="0 0 100 100"><path d="M14 68C30 30 52 22 88 26c-14 12-22 24-20 36 0 8 6 12 14 10-22 8-44 2-68-4Z" fill="none" stroke="#D9D9CF" stroke-width="1"/><path d="M22 76c18-4 32-14 44-30" fill="none" stroke="#A38C65" stroke-width="1"/></svg><span>凤鸟曲线</span></div>
+        <div class="pattern-item"><svg viewBox="0 0 100 100"><path d="M10 60c18-26 30-26 46-8 14 16 22 12 34-12M12 42c16-18 28-16 40-2 12 14 20 10 32-10" fill="none" stroke="#D9D9CF" stroke-width="1"/></svg><span>云气纹</span></div>
+        <div class="pattern-item"><svg viewBox="0 0 100 100"><path d="M12 78c28 0 32-58 58-58 14 0 16 26 24 26M14 22c28 0 30 56 56 56 14 0 18-24 24-24" fill="none" stroke="#A7B6B4" stroke-width="1"/></svg><span>龙蛇轨迹</span></div>
+        <div class="pattern-item"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="34" fill="none" stroke="#A38C65" stroke-width="1"/><circle cx="50" cy="50" r="19" fill="none" stroke="#D9D9CF" stroke-width="1"/><circle cx="50" cy="50" r="3" fill="#A74B3B"/></svg><span>初始共鸣</span></div>
+      </div>
+    </div>
+
+    <!-- 04 九歌文本档案 -->
+    <div class="sec">
+      <div class="sec-head"><span class="sec-no">04</span><h3 class="sec-title">《九歌》文本档案</h3><span class="sec-en">Texts of the Nine Songs</span></div>
+      <p class="prose">保存十一篇原文节选、文学意象与对应的数字视觉转译。<em>原文</em>出自《楚辞·九歌》；<em>意象阐释</em>为设计研究性解读；<em>视觉转译</em>为本项目原创艺术设计。</p>
+      <div class="verse-list">
+        <div class="verse-row"><span class="no">01</span><div class="nm">东皇太一<small>The Supreme One</small></div><div class="txt">吉日兮辰良，穆将愉兮上皇。<small>意象：至高的初始秩序 · 视觉转译：星环聚拢，无序光点归于轨迹</small></div></div>
+        <div class="verse-row"><span class="no">02</span><div class="nm">云中君<small>Cloud Sovereign</small></div><div class="txt">灵连蜷兮既留，烂昭昭兮未央。<small>意象：舒卷不尽的云气与光 · 视觉转译：体积雾场与穿透云层的天光</small></div></div>
+        <div class="verse-row"><span class="no">03</span><div class="nm">大司命<small>Grand Ruler of Fate</small></div><div class="txt">壹阴兮壹阳，众莫知兮余所为。<small>意象：阴阳流转与命数分岔 · 视觉转译：双向光轨、分叉与中断</small></div></div>
+        <div class="verse-row"><span class="no">04</span><div class="nm">少司命<small>Ruler of Life</small></div><div class="txt">悲莫悲兮生别离，乐莫乐兮新相知。<small>意象：秋兰、生命与相知 · 视觉转译：根系光丝与触碰生长</small></div></div>
+        <div class="verse-row"><span class="no">05</span><div class="nm">东君<small>The Sun God</small></div><div class="txt">暾将出兮东方，照吾槛兮扶桑。<small>意象：日出扶桑、光照天地 · 视觉转译：日轮升越云海与悬浮山川</small></div></div>
+        <div class="verse-row"><span class="no">06</span><div class="nm">湘君<small>Lord of the Xiang</small></div><div class="txt">望夫君兮未来，吹参差兮谁思！<small>意象：远水、孤舟、等待 · 视觉转译：无尽河域与连续水面涟漪</small></div></div>
+        <div class="verse-row"><span class="no">07</span><div class="nm">湘夫人<small>Lady of the Xiang</small></div><div class="txt">袅袅兮秋风，洞庭波兮木叶下。<small>意象：洞庭秋声与双岸 · 视觉转译：左右水域短暂相融</small></div></div>
+        <div class="verse-row"><span class="no">08</span><div class="nm">河伯<small>River God</small></div><div class="txt">登昆仑兮四望，心飞扬兮浩荡。<small>意象：浩荡沧溟与昆仑远望 · 视觉转译：下潜式宇宙漩涡</small></div></div>
+        <div class="verse-row"><span class="no">09</span><div class="nm">山鬼<small>Mountain Spirit</small></div><div class="txt">表独立兮山之上，云容容兮而在下。<small>意象：山巅独立、云在下涌 · 视觉转译：层叠山峦与拨雾显影</small></div></div>
+        <div class="verse-row"><span class="no">10</span><div class="nm">国殇<small>For the Fallen</small></div><div class="txt">身既死兮神以灵，魂魄毅兮为鬼雄。<small>意象：断痕与不灭之魂 · 视觉转译：光轨碎裂、粒子凝止、铭文渐显</small></div></div>
+        <div class="verse-row"><span class="no">11</span><div class="nm">礼魂<small>Rites of Return</small></div><div class="txt">春兰兮秋菊，长无绝兮终古。<small>意象：送神与绵延不绝 · 视觉转译：万象汇为凤鸟光迹，散入太虚</small></div></div>
+      </div>
+      <div class="note">参考文献（节选）：《楚辞章句》（东汉·王逸）、《楚辞补注》（宋·洪兴祖）、《楚辞集注》（宋·朱熹）；现代研究闻一多《楚辞补释》、姜亮夫《楚辞今绎讲录》等。考古资料参见湖北省博物馆、荆州博物馆公开发布信息。</div>
+    </div>
+
+    <button class="restart">返 回 玄 境 · 重 新 入 歌</button>
+  </div>
+</section>
+
+<!-- 观序 / 项目介绍 -->
+<section class="view" id="viewProject">
+  <button class="view-close" aria-label="返回玄境">返回</button>
+  <div class="view-inner">
+    <div class="view-head">
+      <div class="view-kicker">03 / Project</div>
+      <h2 class="view-title">观序</h2>
+      <p class="view-desc">天地未言，万物先鸣。以《九歌》为文化文本，以楚地祭祀文化与楚文化遗产为研究依据，通过数字艺术、空间构建、生成式视觉与交互技术，对楚巫神话的精神世界作当代转译。</p>
+    </div>
+
+    <div class="sec">
+      <div class="sec-head"><span class="sec-no">01</span><h3 class="sec-title">背景与命题</h3><span class="sec-en">Background &amp; Premise</span></div>
+      <p class="prose">《九歌》是《楚辞》中具有鲜明楚地祭祀文化背景的诗歌组章，包含十一篇作品，塑造了丰富的神灵、自然与生命意象。本项目不以传统神灵人物形象为主要展示对象，而将神灵转化为<em>自然力量与空间状态</em>：通过云、日月、江河、山林、生命轨迹与光影变化，构建具有东方空灵美学的数字神话宇宙。</p>
+      <p class="prose">核心创作命题：当第一声歌响起，天地之间发生了什么？从无声的太虚开始，声音产生波动，波动引发光与气，光与气逐渐形成云、日月、山河与生命；当歌声结束，万象归于寂静，而精神与自然的回响仍然延续。</p>
+      <div class="note">说明：作品中「迎神—诸神显现—送神」的结构，是对传统祭祀文化阐释所作的当代艺术性重构，不宣称完整复原古代真实仪式。</div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-head"><span class="sec-no">02</span><h3 class="sec-title">设计理念</h3><span class="sec-en">Design Concept</span></div>
+      <p class="prose">以气息为引，以时序为线，以天地万物为境。观者作为一个没有具体身份的聆听者，从太虚进入神话世界，随滚动经历十一篇《九歌》，感受神灵显现、自然流转、生命生灭与最终归息。</p>
+      <p class="prose">整体视觉风格：东方空灵主义 × 宇宙超现实主义 × 楚文化视觉基因 × 数字生成艺术。不出现传统神像、人物 IP 与巨型青铜器作为主体，不使用廉价霓虹与过度 HUD 装饰。</p>
+    </div>
+
+    <div class="sec">
+      <div class="sec-head"><span class="sec-no">03</span><h3 class="sec-title">视觉系统</h3><span class="sec-en">Visual System</span></div>
+      <div class="swatches">
+        <div class="swatch"><div class="box" style="background:#080F19"></div><div class="nm">深渊墨蓝</div><div class="hex">#080F19</div></div>
+        <div class="swatch"><div class="box" style="background:#17242D"></div><div class="nm">暗海青</div><div class="hex">#17242D</div></div>
+        <div class="swatch"><div class="box" style="background:#A7B6B4"></div><div class="nm">月影青灰</div><div class="hex">#A7B6B4</div></div>
+        <div class="swatch"><div class="box" style="background:#D9D9CF"></div><div class="nm">玉白</div><div class="hex">#D9D9CF</div></div>
+        <div class="swatch"><div class="box" style="background:#A74B3B"></div><div class="nm">楚朱</div><div class="hex">#A74B3B</div></div>
+        <div class="swatch"><div class="box" style="background:#A38C65"></div><div class="nm">旧金</div><div class="hex">#A38C65</div></div>
+        <div class="swatch"><div class="box" style="background:#657D70"></div><div class="nm">幽兰绿</div><div class="hex">#657D70</div></div>
+      </div>
+      <p class="prose" style="margin-top:34px">三层视觉结构：第一层为浩瀚宇宙、星云、悬浮山川与无边水域；第二层为凤鸟曲线、龙蛇轨迹、云气纹与楚式漆绘图形；第三层为古文字、器物纹样、青铜质感与文化档案细节。侧边十一枚场域印记，为每篇精神意象的原创抽象图形标识。</p>
+    </div>
+
+    <div class="sec">
+      <div class="sec-head"><span class="sec-no">04</span><h3 class="sec-title">交互逻辑</h3><span class="sec-en">Interaction Language</span></div>
+      <table class="spec">
+        <thead><tr><th>交互</th><th>文化含义</th><th>功能</th></tr></thead>
+        <tbody>
+          <tr><td>滚动</td><td>时序</td><td>控制十一篇叙事推进、镜头运动与连续空间转场</td></tr>
+          <tr><td>鼠标 / 触摸</td><td>气息</td><td>扰动云雾、水流、光场与粒子，拨开山雾、牵引漩涡</td></tr>
+          <tr><td>点击</td><td>叩问</td><td>触发涟漪、国殇铭文显影、归寂效果与音景反馈</td></tr>
+          <tr><td>声音</td><td>共鸣</td><td>由观者主动开启，生成低频巫鼓、空间混响与章节音景</td></tr>
+        </tbody>
+      </table>
+      <p class="prose" style="margin-top:22px">默认按《九歌》原始篇序推进，亦可通过十一枚场域印记自由跳转；提供启声 / 静音、越章与返回章节功能，并为手机端提供触摸替代与轻量化表现。</p>
+    </div>
+
+    <div class="sec">
+      <div class="sec-head"><span class="sec-no">05</span><h3 class="sec-title">技术实现</h3><span class="sec-en">Technology</span></div>
+      <table class="spec">
+        <thead><tr><th>方案层</th><th>用途</th></tr></thead>
+        <tbody>
+          <tr><td>原生 WebGL / GLSL</td><td>三维感宇宙场域、体积云雾、星云、日轮、山峦、水面倒影、漩涡、光轨与凤鸟光迹</td></tr>
+          <tr><td>Canvas 2D</td><td>前景粒子场、景深散景光斑与气息扰动</td></tr>
+          <tr><td>Web Audio API</td><td>实时生成低频共鸣、巫鼓、磬音与卷积空间混响</td></tr>
+          <tr><td>滚动时间轴</td><td>以连续进度驱动十三幕参数插值，实现无缝视觉融合</td></tr>
+          <tr><td>延展工具链</td><td>方案阶段可结合 Three.js、GSAP、Blender、TouchDesigner、Figma 进行资产与原型制作</td></tr>
+        </tbody>
+      </table>
+      <p class="prose" style="margin-top:22px">当前网页以零外部依赖实现，可直接离线打开，确保展陈环境的稳定与可访问性。</p>
+    </div>
+
+    <div class="sec">
+      <div class="sec-head"><span class="sec-no">06</span><h3 class="sec-title">成果结构</h3><span class="sec-en">Deliverables</span></div>
+      <div class="grid-3">
+        <div class="card"><h4>玄境</h4><div class="card-en">Main Experience</div><p>全屏沉浸式滚动叙事：太虚序幕、十一篇数字叙事、章节视觉转场、声音与粒子交互、结尾归寂。</p></div>
+        <div class="card"><h4>遗响</h4><div class="card-en">Cultural Archive</div><p>楚境地图、楚器档案、纹样转译实验室与《九歌》文本档案。</p></div>
+        <div class="card"><h4>观序</h4><div class="card-en">Project</div><p>项目背景、设计理念、视觉系统、交互逻辑、技术实现与设计过程。</p></div>
+      </div>
+      <div class="note">实施路径：视觉风格与前三幕 → 其余八篇与十一枚印记 → 滚动叙事与交互系统 → 楚文化数字档案 → 测试、动效优化、展板与答辩演示。</div>
+    </div>
+
+    <button class="restart">返 回 玄 境 · 重 新 入 歌</button>
+  </div>
+</section>
+
+<script src="js/chapters.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/particles.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
