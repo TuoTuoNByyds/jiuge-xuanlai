@@ -24,7 +24,7 @@ body {
   -webkit-font-smoothing: antialiased;
   user-select: none;
 }
-body.entering .topbar { opacity: .12; }
+body.entering .topbar { opacity: 0; }
 body.locked, body.still { overflow: hidden; }
 body.still .scroll-track { height: 100vh; }
 button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
@@ -83,50 +83,166 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 .tool-btn.on .dot { background: var(--gold); border-color: var(--gold); box-shadow: 0 0 10px rgba(163, 140, 101, .8); }
 
 /* 入场幕 */
+/* 入场幕 · 电影感宇宙封面 */
 .veil {
   position: fixed; inset: 0; z-index: 60;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  background: radial-gradient(ellipse at 50% 45%, rgba(8, 15, 25, .38), rgba(8, 15, 25, .94) 78%);
-  transition: opacity 1.6s var(--ease), visibility 1.6s;
+  overflow: hidden; background: #040912;
+  transition: opacity 1.7s var(--ease), visibility 1.7s;
   cursor: pointer;
 }
 .veil.gone { opacity: 0; visibility: hidden; pointer-events: none; }
-.veil-inner { text-align: center; transform: translateY(-2vh); }
-.veil-kicker {
-  font-family: var(--latin); font-size: 11px; letter-spacing: .62em;
-  color: var(--gold); text-transform: uppercase; margin-bottom: 30px;
-  opacity: .85;
+
+.veil-bg {
+  position: absolute; inset: -5%;
+  background: url('../assets/cover-nebula.jpg') center 48% / cover no-repeat;
+  filter: saturate(1.12) contrast(1.08) brightness(.9);
+  animation: veilDrift 40s ease-in-out infinite alternate;
 }
+.veil-pillars {
+  position: absolute; top: -6%; right: -2%; bottom: -6%; width: 62%;
+  background: url('../assets/cover-pillars.jpg') right 30% / cover no-repeat;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.35) 30%, #000 76%);
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.35) 30%, #000 76%);
+  filter: saturate(1.06) contrast(1.06) brightness(.94);
+  animation: veilPillarDrift 46s ease-in-out infinite alternate;
+}
+.veil-grade {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 88% 88% at 14% 84%, rgba(4, 9, 18, .95) 0%, rgba(4, 9, 18, .72) 40%, rgba(4, 9, 18, .12) 76%, transparent 100%),
+    radial-gradient(ellipse at 58% 40%, transparent 24%, rgba(3, 7, 14, .58) 100%),
+    linear-gradient(180deg, rgba(3, 7, 14, .68) 0%, transparent 22%, transparent 60%, rgba(3, 7, 14, .92) 100%),
+    linear-gradient(115deg, rgba(9, 24, 48, .34), transparent 46%, rgba(150, 84, 32, .14));
+}
+.veil-orbit {
+  position: absolute; top: 50%; left: 68%; width: min(86vh, 980px); height: min(86vh, 980px);
+  transform: translate(-50%, -50%);
+  fill: none; stroke: rgba(216, 175, 108, .34); stroke-width: .55;
+  opacity: .55; pointer-events: none;
+  animation: veilOrbit 140s linear infinite;
+}
+.veil-frame {
+  position: absolute; inset: clamp(18px, 2.4vw, 42px);
+  border: 1px solid rgba(216, 175, 108, .13); pointer-events: none;
+}
+.veil-frame::before, .veil-frame::after {
+  content: ""; position: absolute; width: 26px; height: 26px;
+  border-color: rgba(222, 183, 118, .58); border-style: solid;
+}
+.veil-frame::before { left: -1px; top: -1px; border-width: 1px 0 0 1px; }
+.veil-frame::after { right: -1px; bottom: -1px; border-width: 0 1px 1px 0; }
+
+.veil-side {
+  position: absolute; top: 13vh; right: clamp(34px, 4.6vw, 90px);
+  writing-mode: vertical-rl; display: flex; align-items: center; gap: 20px;
+  font-family: var(--serif); font-size: 11px; letter-spacing: .44em;
+  color: rgba(224, 191, 136, .62); pointer-events: none;
+}
+.veil-side span:last-child { font-family: var(--latin); font-size: 9px; letter-spacing: .38em; color: rgba(167, 182, 180, .45); }
+.veil-side i { display: block; width: 1px; height: 52px; background: linear-gradient(180deg, rgba(216,175,108,.65), transparent); }
+
+.veil-content {
+  position: absolute; left: clamp(42px, 7.4vw, 150px); bottom: clamp(118px, 17.5vh, 200px);
+  max-width: 78vw; text-align: left;
+}
+.veil-kicker {
+  display: flex; align-items: center; gap: 18px;
+  font-family: var(--latin); font-size: 11px; letter-spacing: .42em;
+  color: rgba(224, 185, 126, .88); text-transform: uppercase;
+  margin-bottom: 22px;
+}
+.veil-kicker-line { display: block; width: 44px; height: 1px; background: linear-gradient(90deg, #D8A65A, rgba(216,166,90,.15)); }
+.veil-title-wrap { display: flex; align-items: flex-end; gap: 24px; }
 .veil-title {
-  font-size: clamp(46px, 8.2vw, 116px); font-weight: 400;
-  letter-spacing: .30em; text-indent: .30em; line-height: 1.2;
-  color: var(--jade);
-  text-shadow: 0 0 70px rgba(217, 217, 207, .18);
+  font-family: var(--serif); font-size: clamp(54px, 9vw, 166px); font-weight: 400;
+  letter-spacing: .15em; line-height: 1.06;
+  background: linear-gradient(178deg, #FFF9EC 0%, #F1E2C4 36%, #D8AE70 72%, #A87443 100%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 4px 34px rgba(216, 166, 90, .24)) drop-shadow(0 2px 8px rgba(0, 0, 0, .8));
+}
+.veil-seal {
+  flex: none; width: 42px; height: 42px; margin-bottom: 16px;
+  border: 1px solid rgba(199, 92, 70, .82); color: #DB846F;
+  font-family: var(--serif); font-size: 13px; line-height: 1.12; letter-spacing: .06em;
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  box-shadow: inset 0 0 14px rgba(167, 75, 59, .18);
+}
+.veil-en {
+  margin-top: 12px; font-family: var(--latin); font-size: clamp(11px, 1vw, 15px);
+  letter-spacing: .68em; color: rgba(216, 175, 108, .7); text-transform: uppercase;
 }
 .veil-sub {
-  margin-top: 24px; font-family: var(--kai); font-size: clamp(15px, 1.5vw, 20px);
-  letter-spacing: .5em; text-indent: .5em; color: rgba(167, 182, 180, .78);
+  margin-top: 28px; font-family: var(--kai); font-size: clamp(17px, 1.7vw, 26px);
+  letter-spacing: .44em; color: rgba(244, 238, 224, .9);
+  display: flex; align-items: center; gap: 18px;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, .8);
 }
-.veil-line {
-  width: 1px; height: 64px; margin: 46px auto 26px;
-  background: linear-gradient(to bottom, rgba(217,217,207,.55), transparent);
+.veil-sub::before { content: ""; width: 2px; height: 1.05em; background: #D8A65A; opacity: .85; }
+.veil-poem {
+  margin-top: 14px; font-size: 12px; letter-spacing: .22em; line-height: 1.9;
+  color: rgba(167, 182, 180, .68);
 }
 .veil-enter {
-  font-size: 12px; letter-spacing: .42em; text-indent: .42em;
-  color: rgba(217, 217, 207, .72);
-  display: inline-flex; align-items: center; gap: 16px;
+  margin-top: 36px; font-size: 12px; letter-spacing: .42em;
+  color: rgba(244, 238, 224, .84);
+  display: inline-flex; align-items: center; gap: 18px;
 }
 .veil-enter .ring {
-  width: 30px; height: 30px; border: 1px solid rgba(217,217,207,.35);
+  width: 38px; height: 38px; border: 1px solid rgba(216, 175, 108, .58);
   border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
-  font-size: 11px; letter-spacing: 0; text-indent: 0;
-  transition: border-color .5s, transform .5s var(--ease);
+  font-size: 13px; letter-spacing: 0;
+  transition: border-color .5s, transform .5s var(--ease), box-shadow .5s;
 }
-.veil:hover .veil-enter .ring { border-color: var(--gold); transform: translateY(3px); }
+.veil:hover .veil-enter .ring {
+  border-color: #F0D7A8; transform: translateY(4px);
+  box-shadow: 0 0 30px rgba(216, 166, 90, .35);
+}
 .veil-foot {
-  position: absolute; bottom: 34px; left: 0; right: 0; text-align: center;
-  font-family: var(--latin); font-size: 10px; letter-spacing: .42em;
-  color: rgba(167, 182, 180, .38);
+  position: absolute; left: clamp(42px, 7.4vw, 150px); right: clamp(42px, 7.4vw, 150px);
+  bottom: clamp(46px, 5.8vh, 70px);
+  display: flex; align-items: center;
+  font-family: var(--latin); font-size: 10px; letter-spacing: .28em;
+  color: rgba(167, 182, 180, .52);
+}
+.veil-foot-line {
+  flex: 1; height: 1px; margin: 0 32px;
+  background: linear-gradient(90deg, rgba(216, 175, 108, .55), rgba(216, 175, 108, .08));
+}
+.veil-content > * { animation: veilReveal 1.5s var(--ease) both; }
+.veil-content > *:nth-child(1) { animation-delay: .1s; }
+.veil-content > *:nth-child(2) { animation-delay: .28s; }
+.veil-content > *:nth-child(3) { animation-delay: .48s; }
+.veil-content > *:nth-child(4) { animation-delay: .66s; }
+.veil-content > *:nth-child(5) { animation-delay: .84s; }
+.veil-content > *:nth-child(6) { animation-delay: 1.02s; }
+.veil-side, .veil-foot { animation: veilReveal 1.6s var(--ease) 1.15s both; }
+
+@keyframes veilDrift {
+  from { transform: scale(1.04) translate3d(0, 0, 0); }
+  to { transform: scale(1.13) translate3d(-1.4%, -1%, 0); }
+}
+@keyframes veilPillarDrift {
+  from { transform: scale(1.02) translate3d(0, 0, 0); }
+  to { transform: scale(1.09) translate3d(-1.2%, 1%, 0); }
+}
+@keyframes veilOrbit { to { transform: translate(-50%, -50%) rotate(360deg); } }
+@keyframes veilReveal {
+  from { opacity: 0; transform: translateY(24px); filter: blur(5px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+@media (max-width: 760px) {
+  .veil-pillars { width: 82%; opacity: .72; }
+  .veil-side { display: none; }
+  .veil-content { left: 28px; right: 28px; bottom: 132px; max-width: none; }
+  .veil-title { font-size: clamp(42px, 12vw, 72px); letter-spacing: .1em; }
+  .veil-seal { width: 32px; height: 32px; font-size: 10px; }
+  .veil-en { letter-spacing: .38em; }
+  .veil-sub { letter-spacing: .26em; }
+  .veil-foot { left: 28px; right: 28px; font-size: 9px; }
+  .veil-foot-line { margin: 0 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .veil-bg, .veil-pillars, .veil-orbit, .veil-content > *, .veil-side, .veil-foot { animation: none !important; }
 }
 
 /* 叙事层：固定叠放，由滚动进度驱动 */
